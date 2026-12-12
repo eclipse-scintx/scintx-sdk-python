@@ -1,0 +1,40 @@
+{
+  "generatorName": "python",
+  "templateDir": "codegen",
+  "openapiNormalizer": {
+    "REMOVE_ANYOF_ONEOF_AND_KEEP_PROPERTIES_ONLY": "true"
+  },
+  "modelNameMappings": {
+    "SubmissionCreate_artifact_oneOf": "PurlInput",
+    "SubmissionCreate_artifact_oneOf_1": "DigestInput"
+  },
+  "typeMappings": {
+    "array": "list",
+    "set": "list",
+    "map": "dict",
+    "DateTime": "str",
+    "object": "dict[str, object]"
+  },
+  "globalProperties": {
+    "models": "",
+    "apis": "",
+    "modelDocs": "false",
+    "apiDocs": "false",
+    "modelTests": "false",
+    "apiTests": "false",
+    "supportingFiles": "_operations.py,_wire_models.py"
+  },
+  "openapiGeneratorIgnoreList": ["openapi_client/**"],
+  "files": {
+    "operations.mustache": {
+      "templateType": "SupportingFiles",
+      "folder": "src/scintx",
+      "destinationFilename": "_operations.py"
+    },
+    "models.mustache": {
+      "templateType": "SupportingFiles",
+      "folder": "src/scintx",
+      "destinationFilename": "_wire_models.py"
+    }
+  }
+}
