@@ -6,7 +6,7 @@
 from __future__ import annotations
 
 from typing import NotRequired, TypedDict
-{{! In this contract the two untyped properties are string constants (schemaVersion). }}
+{{! Untyped schemaVersion properties are string constants in this contract. }}
 {{#models}}
 {{#model}}
 {{^composedSchemas}}
@@ -32,9 +32,17 @@ class {{classname}}(TypedDict):
 {{! OAG normalizes typed consts to singleton enums and leaves untyped consts intact. }}
 {{#openAPI.components.schemas}}
 SCHEMA_VERSIONS = {
-    Submission: "{{Submission.properties.schemaVersion.const}}",
-    ProviderReport: "{{ProviderReport.properties.schemaVersion.const}}",
-    AggregateReport: "{{#AggregateReport.properties.schemaVersion.enum}}{{.}}{{/AggregateReport.properties.schemaVersion.enum}}",
-    PolicyReport: "{{#PolicyReport.properties.schemaVersion.enum}}{{.}}{{/PolicyReport.properties.schemaVersion.enum}}",
+{{#Submission.properties.schemaVersion}}
+    Submission: "{{#enum}}{{.}}{{/enum}}{{^enum}}{{const}}{{/enum}}",
+{{/Submission.properties.schemaVersion}}
+{{#ProviderReport.properties.schemaVersion}}
+    ProviderReport: "{{#enum}}{{.}}{{/enum}}{{^enum}}{{const}}{{/enum}}",
+{{/ProviderReport.properties.schemaVersion}}
+{{#AggregateReport.properties.schemaVersion}}
+    AggregateReport: "{{#enum}}{{.}}{{/enum}}{{^enum}}{{const}}{{/enum}}",
+{{/AggregateReport.properties.schemaVersion}}
+{{#PolicyReport.properties.schemaVersion}}
+    PolicyReport: "{{#enum}}{{.}}{{/enum}}{{^enum}}{{const}}{{/enum}}",
+{{/PolicyReport.properties.schemaVersion}}
 }
 {{/openAPI.components.schemas}}
