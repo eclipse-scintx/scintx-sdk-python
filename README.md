@@ -33,12 +33,14 @@ check that a second run produces identical output.
 output=$(mktemp -d)
 bash scripts/generate.sh --spec "$SCINTX_SPEC" --output-dir "$output"
 bash scripts/generate.sh --spec "$SCINTX_SPEC" --output-dir "$output" --check
+SCINTX_SPEC="$SCINTX_SPEC" OPENAPI_GENERATOR_JAR="$OPENAPI_GENERATOR_JAR" python -m pytest codegen
 ```
 
 The script verifies [both checksums](codegen/inputs.sha256), runs the
 [configured generator](openapi-generator.json) with the SDK's
 [templates](codegen/) and validates the generated types against the
 document. The generated bindings depend on the SDK transport and stay
-outside the package build.
+outside the package build. The codegen tests also regenerate the models
+with the schema version constants switched between typed and untyped forms.
 
 [Eclipse contribution guide](CONTRIBUTING.md) · [EPL-2.0 license](LICENSE)

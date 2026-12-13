@@ -8,9 +8,24 @@ import sys
 from pathlib import Path
 
 
+def _schema_versions(node):
+    """Read class keys and literal values without importing generated code."""
+    if not isinstance(node, ast.Dict):
+        raise ValueError("SCHEMA_VERSIONS must be a dictionary literal")
+    versions = {}
+    for key, value in zip(node.keys, node.values, strict=True):
+        if not isinstance(key, ast.Name) or key.id in versions:
+            raise ValueError("SCHEMA_VERSIONS requires unique model class keys")
+        if not isinstance(value, ast.Constant) or not isinstance(value.value, str):
+            raise ValueError(f"SCHEMA_VERSIONS[{key.id}] must be a string literal")
+        versions[key.id] = value.value
+    return versions
+
+
 def _declarations(source):
     definitions = {}
     aliases = {}
+    versions = None
     for node in ast.parse(source).body:
         if isinstance(node, ast.ClassDef):
             definitions[node.name] = {
@@ -19,17 +34,37 @@ def _declarations(source):
                 if isinstance(item, ast.AnnAssign)
             }
         elif isinstance(node, ast.Assign):
-            aliases[node.targets[0].id] = ast.unparse(node.value)
+            name = node.targets[0].id
+            if name == "SCHEMA_VERSIONS":
+                if versions is not None:
+                    raise ValueError("Duplicate SCHEMA_VERSIONS declaration")
+                versions = _schema_versions(node.value)
+            else:
+                aliases[name] = ast.unparse(node.value)
 
-    return definitions, aliases
+    return definitions, aliases, versions
 
 
 class _SchemaChecker:
     """Compare each schema with its declared type and recursively check inline types."""
 
     def __init__(self, document, source):
-        self.definitions, self.aliases = _declarations(source)
+        self.definitions, self.aliases, versions = _declarations(source)
         self.schemas = document["components"]["schemas"]
+        expected = {}
+        for name, schema in self.schemas.items():
+            properties = schema.get("properties", {})
+            if "schemaVersion" in properties:
+                version = properties["schemaVersion"].get("const")
+                if not isinstance(version, str) or not version:
+                    raise ValueError(
+                        f"{name}.schemaVersion requires a nonempty string const"
+                    )
+                expected[name] = version
+        if versions != expected:
+            raise ValueError(
+                f"SCHEMA_VERSIONS: expected {expected!r}, got {versions!r}"
+            )
 
     @staticmethod
     def _fail(hint, path):
