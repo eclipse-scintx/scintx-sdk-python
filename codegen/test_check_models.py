@@ -35,12 +35,29 @@ SCHEMAS = {
     "PolicyReport": _model({"type": "string", "const": "2"}),
 }
 DOCUMENT = {"components": {"schemas": SCHEMAS}, "paths": {}}
+SOURCE = MODELS + 'SCHEMA_VERSIONS = {PolicyReport: "2", Submission: "1"}'
 
 
 def test_schema_versions_by_class():
-    check_models(
-        DOCUMENT, MODELS + 'SCHEMA_VERSIONS = {PolicyReport: "2", Submission: "1"}'
+    check_models(DOCUMENT, SOURCE)
+
+
+@pytest.mark.parametrize(
+    "hint", ["str", "int"], ids=["duplicate-field", "shadowed-field"]
+)
+def test_reject_duplicate_field(hint):
+    source = SOURCE.replace(
+        "    schemaVersion: str",
+        f"    schemaVersion: {hint}\n    schemaVersion: str",
+        1,
     )
+    with pytest.raises(ValueError, match=r"Duplicate field Submission\.schemaVersion"):
+        check_models(DOCUMENT, source)
+
+
+def test_reject_duplicate_model():
+    with pytest.raises(ValueError, match="Duplicate model Submission"):
+        check_models(DOCUMENT, "class Submission(TypedDict): pass\n" + SOURCE)
 
 
 @pytest.mark.parametrize(

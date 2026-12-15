@@ -22,17 +22,29 @@ def _schema_versions(node):
     return versions
 
 
+def _fields(model):
+    fields = {}
+    for item in model.body:
+        if not isinstance(item, ast.AnnAssign):
+            continue
+        if not isinstance(item.target, ast.Name):
+            raise ValueError(f"Expected a named field in {model.name}")
+        name = item.target.id
+        if name in fields:
+            raise ValueError(f"Duplicate field {model.name}.{name}")
+        fields[name] = ast.unparse(item.annotation)
+    return fields
+
+
 def _declarations(source):
     definitions = {}
     aliases = {}
     versions = None
     for node in ast.parse(source).body:
         if isinstance(node, ast.ClassDef):
-            definitions[node.name] = {
-                item.target.id: ast.unparse(item.annotation)
-                for item in node.body
-                if isinstance(item, ast.AnnAssign)
-            }
+            if node.name in definitions:
+                raise ValueError(f"Duplicate model {node.name}")
+            definitions[node.name] = _fields(node)
         elif isinstance(node, ast.Assign):
             name = node.targets[0].id
             if name == "SCHEMA_VERSIONS":
