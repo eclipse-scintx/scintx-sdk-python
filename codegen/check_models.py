@@ -151,16 +151,33 @@ class _SchemaChecker:
             self._fail(hint, path)
 
 
+def _check_probe(checker, document, path, name):
+    expected = f"GET {path} must define a 200 application/json object schema"
+    try:
+        operation = document["paths"][path]["get"]
+        content = operation["responses"]["200"]["content"]
+        schema = content["application/json"]["schema"]
+    except (KeyError, TypeError) as error:
+        raise ValueError(expected) from error
+    if operation.get("operationId") != name:
+        raise ValueError(f"GET {path} must use operationId {name}")
+    if (
+        not isinstance(schema, dict)
+        or schema.get("type") != "object"
+        or not isinstance(schema.get("properties"), dict)
+        or not schema["properties"]
+    ):
+        raise ValueError(expected)
+    model = name.capitalize() + "200Response"
+    checker.check(schema, model, f"GET {path} {model}")
+
+
 def check_models(document, source):
     checker = _SchemaChecker(document, source)
     for name, schema in checker.schemas.items():
         checker.check(schema, name, name)
-    for route in document["paths"].values():
-        for operation in route.values():
-            if operation["operationId"] in ("health", "ready"):
-                model = operation["operationId"].capitalize() + "200Response"
-                content = operation["responses"]["200"]["content"]
-                checker.check(content["application/json"]["schema"], model, model)
+    _check_probe(checker, document, "/healthz", "health")
+    _check_probe(checker, document, "/readyz", "ready")
 
 
 if __name__ == "__main__":
