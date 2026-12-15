@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import subprocess
+from copy import deepcopy
 from pathlib import Path
 
 import pytest
@@ -19,6 +20,13 @@ class Submission(TypedDict):
 
 class PolicyReport(TypedDict):
     schemaVersion: str
+
+class Health200Response(TypedDict):
+    status: str
+    version: str
+
+class Ready200Response(TypedDict):
+    status: str
 """
 
 
@@ -30,11 +38,27 @@ def _model(version):
     }
 
 
+def _probe(name, *fields):
+    schema = {
+        "type": "object",
+        "properties": {field: {"type": "string"} for field in fields},
+        "required": list(fields),
+    }
+    response = {"content": {"application/json": {"schema": schema}}}
+    return {"get": {"operationId": name, "responses": {"200": response}}}
+
+
 SCHEMAS = {
     "Submission": _model({"const": "1"}),
     "PolicyReport": _model({"type": "string", "const": "2"}),
 }
-DOCUMENT = {"components": {"schemas": SCHEMAS}, "paths": {}}
+DOCUMENT = {
+    "components": {"schemas": SCHEMAS},
+    "paths": {
+        "/healthz": _probe("health", "status", "version"),
+        "/readyz": _probe("ready", "status"),
+    },
+}
 SOURCE = MODELS + 'SCHEMA_VERSIONS = {PolicyReport: "2", Submission: "1"}'
 
 
@@ -58,6 +82,38 @@ def test_reject_duplicate_field(hint):
 def test_reject_duplicate_model():
     with pytest.raises(ValueError, match="Duplicate model Submission"):
         check_models(DOCUMENT, "class Submission(TypedDict): pass\n" + SOURCE)
+
+
+@pytest.mark.parametrize(
+    "path", ["/healthz", "/readyz"], ids=["probe-health", "probe-ready"]
+)
+@pytest.mark.parametrize(
+    "problem", ["missing", "method", "operation", "status", "media", "schema", "field"]
+)
+def test_probe_contract(path, problem):
+    document = deepcopy(DOCUMENT)
+    paths = document["paths"]
+    route = paths[path]
+    operation = route["get"]
+    responses = operation["responses"]
+    content = responses["200"]["content"]
+    schema = content["application/json"]["schema"]
+    if problem == "missing":
+        del paths[path]
+    elif problem == "method":
+        route["post"] = route.pop("get")
+    elif problem == "operation":
+        operation["operationId"] = "unknown"
+    elif problem == "status":
+        responses["201"] = responses.pop("200")
+    elif problem == "media":
+        content["text/plain"] = content.pop("application/json")
+    elif problem == "schema":
+        schema["type"] = "string"
+    elif problem == "field":
+        schema["properties"]["status"]["type"] = "integer"
+    with pytest.raises(ValueError, match=f"GET {path}"):
+        check_models(document, SOURCE)
 
 
 @pytest.mark.parametrize(
