@@ -1,0 +1,6 @@
+{
+  "type": "https://scintx.example/problems/validation_failed",
+  "title": "validation_failed",
+  "status": 422,
+  "detail": "validation failed: invalid purl: invalid purl: the scheme must be \"pkg:\" in invalid-purl"
+}

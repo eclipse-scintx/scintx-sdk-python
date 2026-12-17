@@ -1,0 +1,173 @@
+{
+  "gateway": "db4a774f411a93c08358ee10bc02ffe5f9503738",
+  "source": "Reference Compose capture with deterministic OSV and OSS Index HTTP fixtures",
+  "cases": [
+    {
+      "name": "01-readme-lodash",
+      "input": {
+        "artifact": {
+          "purl": "pkg:npm/lodash@4.17.20"
+        }
+      },
+      "httpStatus": 202,
+      "receipt": "cases/01-readme-lodash.receipt.json",
+      "terminal": "cases/01-readme-lodash.terminal.json",
+      "status": "completed",
+      "providerCalls": {
+        "osv": 4,
+        "ossindex": 1
+      },
+      "policyReport": "cases/01-readme-lodash.policy-report.json",
+      "expectedPolicyVerdict": "violated",
+      "expectedEvidenceStatus": "complete"
+    },
+    {
+      "name": "02-clean-package",
+      "input": {
+        "artifact": {
+          "purl": "pkg:npm/left-pad@1.3.0"
+        }
+      },
+      "httpStatus": 202,
+      "receipt": "cases/02-clean-package.receipt.json",
+      "terminal": "cases/02-clean-package.terminal.json",
+      "status": "completed",
+      "providerCalls": {
+        "osv": 1,
+        "ossindex": 1
+      },
+      "policyReport": "cases/02-clean-package.policy-report.json",
+      "expectedPolicyVerdict": "satisfied",
+      "expectedEvidenceStatus": "complete"
+    },
+    {
+      "name": "44-ossi4-pypi-dot",
+      "input": {
+        "artifact": {
+          "purl": "pkg:pypi/ruamel.yaml@0.16.0"
+        }
+      },
+      "httpStatus": 202,
+      "receipt": "cases/44-ossi4-pypi-dot.receipt.json",
+      "terminal": "cases/44-ossi4-pypi-dot.terminal.json",
+      "status": "completed",
+      "providerCalls": {
+        "osv": 1,
+        "ossindex": 1
+      },
+      "policyReport": "cases/44-ossi4-pypi-dot.policy-report.json",
+      "expectedPolicyVerdict": "satisfied",
+      "expectedEvidenceStatus": "complete"
+    },
+    {
+      "name": "50-oss-401-partial",
+      "input": {
+        "artifact": {
+          "purl": "pkg:npm/oss-http401@1.0.0"
+        }
+      },
+      "httpStatus": 202,
+      "receipt": "cases/50-oss-401-partial.receipt.json",
+      "terminal": "cases/50-oss-401-partial.terminal.json",
+      "status": "partial",
+      "providerCalls": {
+        "osv": 1,
+        "ossindex": 1
+      },
+      "policyReport": "cases/50-oss-401-partial.policy-report.json",
+      "expectedPolicyVerdict": "violated",
+      "expectedEvidenceStatus": "partial"
+    },
+    {
+      "name": "63-both-500-failed",
+      "input": {
+        "artifact": {
+          "purl": "pkg:npm/osv-http500-oss-http500@1.0.0"
+        }
+      },
+      "httpStatus": 202,
+      "receipt": "cases/63-both-500-failed.receipt.json",
+      "terminal": "cases/63-both-500-failed.terminal.json",
+      "status": "failed",
+      "providerCalls": {
+        "osv": 3,
+        "ossindex": 3
+      },
+      "policyReport": "cases/63-both-500-failed.policy-report.json",
+      "expectedPolicyVerdict": "violated",
+      "expectedEvidenceStatus": "unavailable"
+    },
+    {
+      "name": "03-readme-invalid-purl",
+      "input": {
+        "artifact": {
+          "purl": "invalid-purl"
+        }
+      },
+      "httpStatus": 422,
+      "receipt": "cases/03-readme-invalid-purl.receipt.json",
+      "providerCalls": {
+        "osv": 0,
+        "ossindex": 0
+      }
+    },
+    {
+      "name": "09-digest-sha256",
+      "input": {
+        "artifact": {
+          "digest": {
+            "algorithm": "sha256",
+            "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      },
+      "httpStatus": 202,
+      "receipt": "cases/09-digest-sha256.receipt.json",
+      "terminal": "cases/09-digest-sha256.terminal.json",
+      "status": "failed",
+      "providerCalls": {
+        "osv": 0,
+        "ossindex": 0
+      },
+      "policyReport": "cases/09-digest-sha256.policy-report.json",
+      "expectedPolicyVerdict": "undetermined",
+      "expectedEvidenceStatus": "unavailable"
+    },
+    {
+      "name": "11-content-upload",
+      "input": {
+        "contentBase64": "aGVsbG8gbTEgcmV2aWV3Cg==",
+        "filename": "hello.txt",
+        "mediaType": "text/plain"
+      },
+      "httpStatus": 202,
+      "receipt": "cases/11-content-upload.receipt.json",
+      "terminal": "cases/11-content-upload.terminal.json",
+      "status": "failed",
+      "providerCalls": {
+        "osv": 0,
+        "ossindex": 0
+      },
+      "policyReport": "cases/11-content-upload.policy-report.json",
+      "expectedPolicyVerdict": "undetermined",
+      "expectedEvidenceStatus": "unavailable"
+    }
+  ],
+  "providerExchanges": "provider-exchanges.json",
+  "policy": {
+    "route": "/v1/submissions/{id}/policy-report",
+    "default": {
+      "id": "baseline-security",
+      "version": "1.0.0"
+    },
+    "notReady": {
+      "httpStatus": 409,
+      "retryAfter": null,
+      "problem": "cases/policy-report-not-ready.problem.json"
+    },
+    "notFound": {
+      "httpStatus": 404,
+      "problem": "cases/policy-report-not-found.problem.json"
+    }
+  }
+}

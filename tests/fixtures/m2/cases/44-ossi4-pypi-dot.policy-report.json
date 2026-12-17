@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1",
+  "id": "policy-report-submission-eacfbac346024b990eca0ff88f639e1c",
+  "submissionId": "submission-eacfbac346024b990eca0ff88f639e1c",
+  "aggregateReportId": "aggregate-submission-eacfbac346024b990eca0ff88f639e1c",
+  "policy": {
+    "id": "baseline-security",
+    "version": "1.0.0"
+  },
+  "artifact": {
+    "purl": "pkg:pypi/ruamel-yaml@0.16.0",
+    "submittedPurl": "pkg:pypi/ruamel.yaml@0.16.0"
+  },
+  "evaluationStatus": "completed",
+  "evidenceStatus": "complete",
+  "policyVerdict": "satisfied",
+  "violations": [],
+  "annotations": []
+}

@@ -1,0 +1,246 @@
+{
+  "schemaVersion": "1",
+  "id": "submission-e9f0abdfaef81d1c8e74ab00a3b9553b",
+  "status": "failed",
+  "reason": "unsupported_artifact",
+  "attempts": 1,
+  "acceptedAt": "2026-12-11T07:33:28.946536885Z",
+  "completedAt": "2026-12-11T07:33:28.947355624Z",
+  "artifact": {
+    "digest": {
+      "algorithm": "sha256",
+      "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "policy": {
+    "id": "baseline-security",
+    "version": "1.0.0"
+  },
+  "providerSummary": {
+    "selected": 0,
+    "completed": 0,
+    "partial": 0,
+    "undetermined": 0,
+    "errored": 0
+  },
+  "evidenceStatus": "unavailable",
+  "policyVerdict": "undetermined",
+  "reports": [
+    {
+      "schemaVersion": "1",
+      "id": "report-submission-e9f0abdfaef81d1c8e74ab00a3b9553b-osv-1",
+      "providerRunId": "submission-e9f0abdfaef81d1c8e74ab00a3b9553b-osv-1",
+      "provider": "osv",
+      "adapterVersion": "1.0.0",
+      "capabilities": {
+        "threats": {
+          "status": "errored",
+          "checks": {
+            "malware": {
+              "status": "errored",
+              "error": {
+                "code": "unsupported_artifact_input",
+                "message": "adapter does not support digest artifacts",
+                "retryable": false
+              },
+              "findings": []
+            }
+          }
+        },
+        "vulnerabilities": {
+          "status": "errored",
+          "checks": {
+            "known-vulnerabilities": {
+              "status": "errored",
+              "error": {
+                "code": "unsupported_artifact_input",
+                "message": "adapter does not support digest artifacts",
+                "retryable": false
+              },
+              "findings": []
+            }
+          }
+        }
+      },
+      "providerVerdict": null
+    },
+    {
+      "schemaVersion": "1",
+      "id": "report-submission-e9f0abdfaef81d1c8e74ab00a3b9553b-ossindex-1",
+      "providerRunId": "submission-e9f0abdfaef81d1c8e74ab00a3b9553b-ossindex-1",
+      "provider": "ossindex",
+      "adapterVersion": "1.0.0",
+      "capabilities": {
+        "vulnerabilities": {
+          "status": "errored",
+          "checks": {
+            "known-vulnerabilities": {
+              "status": "errored",
+              "error": {
+                "code": "unsupported_artifact_input",
+                "message": "adapter does not support digest artifacts",
+                "retryable": false
+              },
+              "findings": []
+            }
+          }
+        }
+      },
+      "providerVerdict": null
+    }
+  ],
+  "aggregateReport": {
+    "schemaVersion": "1",
+    "id": "aggregate-submission-e9f0abdfaef81d1c8e74ab00a3b9553b",
+    "submission": {
+      "id": "submission-e9f0abdfaef81d1c8e74ab00a3b9553b",
+      "acceptedAt": "2026-12-11T07:33:28.946536885Z"
+    },
+    "artifact": {
+      "digest": {
+        "algorithm": "sha256",
+        "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    "gateway": {
+      "instanceId": "m2-demo",
+      "version": "0.1.0",
+      "configuration": {
+        "revision": "7e488c8a96c2",
+        "snapshotRef": "config-snapshot-7e488c8a96c2"
+      }
+    },
+    "policy": {
+      "id": "baseline-security",
+      "version": "1.0.0",
+      "capabilities": [
+        "threats",
+        "vulnerabilities",
+        "health",
+        "licenses",
+        "integrity"
+      ],
+      "evaluationDeadlineMs": 600000
+    },
+    "providers": [
+      {
+        "slug": "osv",
+        "adapterVersion": "1.0.0",
+        "available": true,
+        "eligible": false,
+        "selected": false,
+        "matched_capabilities": [
+          "threats",
+          "vulnerabilities"
+        ],
+        "reasons": [
+          "unsupported_artifact_input"
+        ]
+      },
+      {
+        "slug": "ossindex",
+        "adapterVersion": "1.0.0",
+        "available": true,
+        "eligible": false,
+        "selected": false,
+        "matched_capabilities": [
+          "vulnerabilities"
+        ],
+        "reasons": [
+          "unsupported_artifact_input"
+        ]
+      }
+    ],
+    "providerRuns": [],
+    "providerReports": [
+      {
+        "schemaVersion": "1",
+        "id": "report-submission-e9f0abdfaef81d1c8e74ab00a3b9553b-osv-1",
+        "providerRunId": "submission-e9f0abdfaef81d1c8e74ab00a3b9553b-osv-1",
+        "provider": "osv",
+        "adapterVersion": "1.0.0",
+        "capabilities": {
+          "threats": {
+            "status": "errored",
+            "checks": {
+              "malware": {
+                "status": "errored",
+                "error": {
+                  "code": "unsupported_artifact_input",
+                  "message": "adapter does not support digest artifacts",
+                  "retryable": false
+                },
+                "findings": []
+              }
+            }
+          },
+          "vulnerabilities": {
+            "status": "errored",
+            "checks": {
+              "known-vulnerabilities": {
+                "status": "errored",
+                "error": {
+                  "code": "unsupported_artifact_input",
+                  "message": "adapter does not support digest artifacts",
+                  "retryable": false
+                },
+                "findings": []
+              }
+            }
+          }
+        },
+        "providerVerdict": null
+      },
+      {
+        "schemaVersion": "1",
+        "id": "report-submission-e9f0abdfaef81d1c8e74ab00a3b9553b-ossindex-1",
+        "providerRunId": "submission-e9f0abdfaef81d1c8e74ab00a3b9553b-ossindex-1",
+        "provider": "ossindex",
+        "adapterVersion": "1.0.0",
+        "capabilities": {
+          "vulnerabilities": {
+            "status": "errored",
+            "checks": {
+              "known-vulnerabilities": {
+                "status": "errored",
+                "error": {
+                  "code": "unsupported_artifact_input",
+                  "message": "adapter does not support digest artifacts",
+                  "retryable": false
+                },
+                "findings": []
+              }
+            }
+          }
+        },
+        "providerVerdict": null
+      }
+    ]
+  },
+  "policyReport": {
+    "schemaVersion": "1",
+    "id": "policy-report-submission-e9f0abdfaef81d1c8e74ab00a3b9553b",
+    "submissionId": "submission-e9f0abdfaef81d1c8e74ab00a3b9553b",
+    "aggregateReportId": "aggregate-submission-e9f0abdfaef81d1c8e74ab00a3b9553b",
+    "policy": {
+      "id": "baseline-security",
+      "version": "1.0.0"
+    },
+    "artifact": {
+      "digest": {
+        "algorithm": "sha256",
+        "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    "evaluationStatus": "completed",
+    "evidenceStatus": "unavailable",
+    "policyVerdict": "undetermined",
+    "unresolvedRules": [
+      "critical-vulnerability",
+      "known-malware"
+    ],
+    "violations": [],
+    "annotations": []
+  },
+  "error": "submission execution failed"
+}

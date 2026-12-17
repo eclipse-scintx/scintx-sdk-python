@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1",
+  "id": "submission-e975d86cd4c64cfa3af79b5a4de5f86f",
+  "status": "accepted",
+  "acceptedAt": "2026-12-11T07:33:09.640835187Z",
+  "artifact": {
+    "purl": "pkg:npm/oss-http401@1.0.0"
+  },
+  "policy": {
+    "id": "baseline-security",
+    "version": "1.0.0"
+  }
+}
