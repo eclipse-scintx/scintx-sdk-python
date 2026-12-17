@@ -3,6 +3,7 @@
 ## 0.0.1
 
 - Generate the internal API client and models with OpenAPI Generator 7.28.0.
+  See [SDK versioning and compatibility](VERSIONING.md) for upgrade guidance.
 - Submit package URLs, digests and file uploads. Require HTTP 202 and a
   valid receipt. Use its ID for reads and retain `Location` as metadata.
 - Fetch status, provider evidence and the gateway's stored policy report.
