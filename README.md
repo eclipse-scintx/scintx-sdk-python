@@ -4,6 +4,12 @@ Submit artifacts to the SCINTX gateway, read submission status and provider
 results, and retrieve the gateway's policy report.
 
 SDK version `0.0.1` requires Python 3.11 or later.
+The standalone reference tests use the gateway's [`milestone-2` branch at `db4a774`](https://github.com/eclipse-scintx/scintx/tree/db4a774f411a93c08358ee10bc02ffe5f9503738),
+which stores a policy verdict and its evidence for each terminal submission.
+Each registry maps the verdict, evidence status and rule IDs to its own
+publication procedure.
+
+See [SDK versioning and compatibility](VERSIONING.md) for upgrade guidance.
 
 ## Build and test
 
@@ -59,6 +65,20 @@ with ScintxClient(
 ```
 
 Read the status and verdict separately. A completed scan can violate policy.
+The reference providers accept package URLs. A digest or file upload can reach
+a failed terminal state with unavailable evidence when no adapter supports it.
+
+The gateway at the [integration baseline](VERSIONING.md) records a policy ID
+and version at acceptance. A catalog change before a restart or an exhausted
+attempt limit can lead to evaluation with different rules. Preserve the
+returned report for auditing and keep policy definitions stable while jobs
+are queued. The recorded reference alone cannot prove which rules ran.
+
+A failed submission can contain error reports for providers that could
+not evaluate the artifact. Inspect the processing reason, check outcomes,
+evidence status and policy verdict separately. Run durations at this
+baseline include queue and retry time. Upload filenames can occupy up to
+255 UTF-8 bytes after escaping. Media types can occupy up to 128 bytes.
 
 ## Resume a submission
 
