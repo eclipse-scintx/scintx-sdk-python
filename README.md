@@ -20,27 +20,30 @@ The package accepts HTTPX releases from 0.28.1 up to, but excluding, 0.29.
 To reproduce the reference environment, install with
 `python -m pip install -c requirements.lock -e ".[test]"`.
 
-## Generate bindings for inspection
+## Verify binding generation
 
-Use Bash, Python 3.11+, JDK 17 and the
+Use Python 3.11+, Bash, JDK 17, and the
 [OpenAPI Generator CLI 7.28.0 JAR](https://repo.maven.apache.org/maven2/org/openapitools/openapi-generator-cli/7.28.0/openapi-generator-cli-7.28.0.jar).
-Set `SCINTX_SPEC` to the matching gateway `openapi/scintx.openapi.yaml`
-file and `OPENAPI_GENERATOR_JAR` to the downloaded JAR. From the
-repository root, generate both files into a temporary directory and
-check that a second run produces identical output.
+
+Export `OPENAPI_GENERATOR_JAR` with the path to the downloaded JAR.
+This checkout includes an [offline copy](codegen/scintx.openapi.yaml) of the
+[gateway OpenAPI document](https://github.com/eclipse-scintx/scintx/blob/9b540673d9b9d8d069ba841a85b24f0a90b28551/openapi/scintx.openapi.yaml)
+under EPL-2.0.
+
+Generate into a temporary directory and compare the output with a fresh run.
+The bindings depend on the SDK client runtime. Keep these preview files
+outside the package build.
 
 ```sh
-output=$(mktemp -d)
-bash scripts/generate.sh --spec "$SCINTX_SPEC" --output-dir "$output"
-bash scripts/generate.sh --spec "$SCINTX_SPEC" --output-dir "$output" --check
-SCINTX_SPEC="$SCINTX_SPEC" OPENAPI_GENERATOR_JAR="$OPENAPI_GENERATOR_JAR" python -m pytest codegen
+out=$(mktemp -d)
+bash scripts/generate.sh --spec codegen/scintx.openapi.yaml --output-dir "$out"
+bash scripts/generate.sh --spec codegen/scintx.openapi.yaml --output-dir "$out" --check
+bash tests/codegen/check-models.sh codegen/scintx.openapi.yaml "$out"
 ```
 
-The script verifies [both checksums](codegen/inputs.sha256), runs the
+The last command tests the model checker against the generated output.
+The generator verifies [both checksums](codegen/inputs.sha256) and runs the
 [configured generator](openapi-generator.json) with the SDK's
-[templates](codegen/) and validates the generated types against the
-document. The generated bindings depend on the SDK transport and stay
-outside the package build. The codegen tests also regenerate the models
-with the schema version constants switched between typed and untyped forms.
+[templates](codegen/).
 
-[Eclipse contribution guide](CONTRIBUTING.md) · [EPL-2.0 license](LICENSE)
+[Eclipse contribution guide](CONTRIBUTING.md) | [EPL-2.0 license](LICENSE)
