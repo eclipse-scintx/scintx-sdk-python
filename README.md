@@ -26,6 +26,21 @@ The package accepts HTTPX releases from 0.28.1 up to, but excluding, 0.29.
 To reproduce the reference environment, install with
 `python -m pip install -c requirements.lock -e ".[test]"`.
 
+## Configure the gateway
+
+Set `SCINTX_BASE_URL` to your gateway URL. If the gateway requires authentication,
+set `SCINTX_TOKEN` to its bearer token.
+
+Bearer tokens require HTTPS by default, including on loopback. For a
+local test with a synthetic token and a trusted HTTP endpoint, read
+`SCINTX_ALLOW_INSECURE_HTTP` in your application. Opt in only when its value
+is `true`. This sends the token in cleartext. Keep the option disabled for
+real credentials. For an unauthenticated gateway, unset `SCINTX_TOKEN`.
+An empty token is invalid.
+
+Pass the URL and token to `ScintxClient` and set `allow_insecure_http` only
+for the local test.
+
 ## Resume a submission
 
 A creation receipt must contain `submission-` followed by 32 lowercase
@@ -99,6 +114,57 @@ compares the fetched policy with any embedded report and raises
 after success. Its own exceptions propagate unchanged.
 If the deadline expires before notification, the callback does not run.
 Check `error.submission` for a validated terminal result before resuming.
+
+## Request limits
+
+- Set `timeout` in seconds on `ScintxClient` for the request and its retries.
+  The default is 10 seconds. Set `upload_timeout` separately for slower
+  uploads. It defaults to `timeout`. Use bytes, a `Path` or an open binary
+  stream. The caller owns a supplied stream.
+- A wait or assessment defaults to `deadline_seconds=30`. An assessment
+  shares this budget across creation, polling and policy reads. The shorter
+  limit applies. `RequestTimeoutError` signals a request timeout and
+  `PollTimeoutError` signals the overall deadline. Direct creation and
+  fetches use the client's request limits. The SDK checks cancellation
+  and time between reads, upload chunks and retry waits. A blocking synchronous
+  I/O operation can delay detection until it returns or times out.
+- GET requests can retry transport failures and HTTP 429, 502, 503 or 504
+  twice by default. Redirects are disabled. The SDK never retries a POST.
+  A connection refusal, DNS failure or TLS handshake failure before sending
+  raises `TransportError`. A connect or pool timeout uses the applicable
+  timeout error. A lost response or HTTP 500, 502 or 504 can leave acceptance
+  uncertain.
+- Success responses are limited to 16 MiB. A malformed or oversized error
+  document above the 8 KiB diagnostic limit yields `http_error` with the
+  HTTP status. The default HTTPX client honors environment proxy and CA
+  settings. Supply an `httpx.Client(trust_env=False)` through `http_client`
+  to disable those settings and close the supplied client yourself.
+
+### Reader and recovery guarantees
+
+Polling starts at 150 ms and backs off to a maximum of 2 seconds.
+The default request timeout is 10 seconds, including up to two GET retries.
+Uploads inherit that timeout. The default assessment deadline is 30 seconds.
+A retry hint must be one to six decimal digits or a canonical GMT date
+such as `Sun, 06 Nov 1994 08:49:37 GMT`. If the next delay cannot fit,
+the original GET failure is returned. Creation is never retried.
+
+A failed wait preserves the known submission ID even before the first read.
+After a successful observation, the last validated snapshot is also available.
+An error without a usable problem title receives `http_error` and the HTTP
+status. Nonempty UTF-8 text up to 8 KiB is retained as `detail`. Treat it as
+untrusted and potentially sensitive. Oversized diagnostics are discarded.
+
+Responses must contain valid UTF-8 JSON and the required fields. Health
+requires string values for `status`, `instanceId` and `version`. Readiness
+requires the first two. Active submissions cannot carry terminal fields.
+New fields and unfamiliar enum values are preserved. Individual checks
+retain their reported findings. Only evaluated checks contribute to
+aggregate findings and severity counts.
+
+Edits to a returned snapshot cannot change subsequent SDK decisions.
+Python exposes mutable dictionaries and retains arbitrary-precision integers.
+Pass the artifact directly to `submissions.create`. The SDK builds the request body.
 
 ## Verify the generated client
 
