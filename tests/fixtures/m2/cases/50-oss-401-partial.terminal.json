@@ -1,0 +1,265 @@
+{
+  "schemaVersion": "1",
+  "id": "submission-e975d86cd4c64cfa3af79b5a4de5f86f",
+  "status": "partial",
+  "reason": "partial_provider_failure",
+  "attempts": 1,
+  "acceptedAt": "2026-12-11T07:33:09.640835187Z",
+  "completedAt": "2026-12-11T07:33:09.644578852Z",
+  "artifact": {
+    "purl": "pkg:npm/oss-http401@1.0.0"
+  },
+  "policy": {
+    "id": "baseline-security",
+    "version": "1.0.0"
+  },
+  "providerSummary": {
+    "selected": 2,
+    "completed": 1,
+    "partial": 0,
+    "undetermined": 0,
+    "errored": 1
+  },
+  "evidenceStatus": "partial",
+  "policyVerdict": "violated",
+  "reports": [
+    {
+      "schemaVersion": "1",
+      "id": "report-submission-e975d86cd4c64cfa3af79b5a4de5f86f-osv-1",
+      "providerRunId": "submission-e975d86cd4c64cfa3af79b5a4de5f86f-osv-1",
+      "provider": "osv",
+      "adapterVersion": "1.0.0",
+      "capabilities": {
+        "threats": {
+          "status": "completed",
+          "checks": {
+            "malware": {
+              "status": "evaluated",
+              "findings": []
+            }
+          }
+        },
+        "vulnerabilities": {
+          "status": "completed",
+          "checks": {
+            "known-vulnerabilities": {
+              "status": "evaluated",
+              "findings": []
+            }
+          }
+        }
+      },
+      "providerVerdict": null,
+      "responseMetadata": {
+        "endpoint": "http://providers:8081",
+        "pageCount": 1,
+        "queryPurl": "pkg:npm/oss-http401@1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "report-submission-e975d86cd4c64cfa3af79b5a4de5f86f-ossindex-1",
+      "providerRunId": "submission-e975d86cd4c64cfa3af79b5a4de5f86f-ossindex-1",
+      "provider": "ossindex",
+      "adapterVersion": "1.0.0",
+      "capabilities": {
+        "vulnerabilities": {
+          "status": "errored",
+          "checks": {
+            "known-vulnerabilities": {
+              "status": "errored",
+              "error": {
+                "code": "authentication_failed",
+                "message": "OSS Index authentication failed with HTTP 401",
+                "retryable": false
+              },
+              "findings": []
+            }
+          }
+        }
+      },
+      "providerVerdict": null
+    }
+  ],
+  "aggregateReport": {
+    "schemaVersion": "1",
+    "id": "aggregate-submission-e975d86cd4c64cfa3af79b5a4de5f86f",
+    "submission": {
+      "id": "submission-e975d86cd4c64cfa3af79b5a4de5f86f",
+      "acceptedAt": "2026-12-11T07:33:09.640835187Z"
+    },
+    "artifact": {
+      "purl": "pkg:npm/oss-http401@1.0.0"
+    },
+    "gateway": {
+      "instanceId": "m2-demo",
+      "version": "0.1.0",
+      "configuration": {
+        "revision": "7e488c8a96c2",
+        "snapshotRef": "config-snapshot-7e488c8a96c2"
+      }
+    },
+    "policy": {
+      "id": "baseline-security",
+      "version": "1.0.0",
+      "capabilities": [
+        "threats",
+        "vulnerabilities",
+        "health",
+        "licenses",
+        "integrity"
+      ],
+      "evaluationDeadlineMs": 600000
+    },
+    "providers": [
+      {
+        "slug": "osv",
+        "adapterVersion": "1.0.0",
+        "available": true,
+        "eligible": true,
+        "selected": true,
+        "matched_capabilities": [
+          "threats",
+          "vulnerabilities"
+        ],
+        "reasons": [],
+        "providerRunId": "submission-e975d86cd4c64cfa3af79b5a4de5f86f-osv-1"
+      },
+      {
+        "slug": "ossindex",
+        "adapterVersion": "1.0.0",
+        "available": true,
+        "eligible": true,
+        "selected": true,
+        "matched_capabilities": [
+          "vulnerabilities"
+        ],
+        "reasons": [],
+        "providerRunId": "submission-e975d86cd4c64cfa3af79b5a4de5f86f-ossindex-1"
+      }
+    ],
+    "providerRuns": [
+      {
+        "id": "submission-e975d86cd4c64cfa3af79b5a4de5f86f-osv-1",
+        "provider": "osv",
+        "status": "completed",
+        "startedAt": "2026-12-11T07:33:09.640835187Z",
+        "completedAt": "2026-12-11T07:33:09.644578852Z",
+        "durationMs": 3,
+        "reportId": "report-submission-e975d86cd4c64cfa3af79b5a4de5f86f-osv-1"
+      },
+      {
+        "id": "submission-e975d86cd4c64cfa3af79b5a4de5f86f-ossindex-1",
+        "provider": "ossindex",
+        "status": "errored",
+        "startedAt": "2026-12-11T07:33:09.640835187Z",
+        "completedAt": "2026-12-11T07:33:09.644578852Z",
+        "durationMs": 3,
+        "reportId": null,
+        "error": {
+          "code": "authentication_failed",
+          "message": "OSS Index authentication failed with HTTP 401",
+          "retryable": false
+        }
+      }
+    ],
+    "providerReports": [
+      {
+        "schemaVersion": "1",
+        "id": "report-submission-e975d86cd4c64cfa3af79b5a4de5f86f-osv-1",
+        "providerRunId": "submission-e975d86cd4c64cfa3af79b5a4de5f86f-osv-1",
+        "provider": "osv",
+        "adapterVersion": "1.0.0",
+        "capabilities": {
+          "threats": {
+            "status": "completed",
+            "checks": {
+              "malware": {
+                "status": "evaluated",
+                "findings": []
+              }
+            }
+          },
+          "vulnerabilities": {
+            "status": "completed",
+            "checks": {
+              "known-vulnerabilities": {
+                "status": "evaluated",
+                "findings": []
+              }
+            }
+          }
+        },
+        "providerVerdict": null,
+        "responseMetadata": {
+          "endpoint": "http://providers:8081",
+          "pageCount": 1,
+          "queryPurl": "pkg:npm/oss-http401@1.0.0"
+        }
+      },
+      {
+        "schemaVersion": "1",
+        "id": "report-submission-e975d86cd4c64cfa3af79b5a4de5f86f-ossindex-1",
+        "providerRunId": "submission-e975d86cd4c64cfa3af79b5a4de5f86f-ossindex-1",
+        "provider": "ossindex",
+        "adapterVersion": "1.0.0",
+        "capabilities": {
+          "vulnerabilities": {
+            "status": "errored",
+            "checks": {
+              "known-vulnerabilities": {
+                "status": "errored",
+                "error": {
+                  "code": "authentication_failed",
+                  "message": "OSS Index authentication failed with HTTP 401",
+                  "retryable": false
+                },
+                "findings": []
+              }
+            }
+          }
+        },
+        "providerVerdict": null
+      }
+    ]
+  },
+  "policyReport": {
+    "schemaVersion": "1",
+    "id": "policy-report-submission-e975d86cd4c64cfa3af79b5a4de5f86f",
+    "submissionId": "submission-e975d86cd4c64cfa3af79b5a4de5f86f",
+    "aggregateReportId": "aggregate-submission-e975d86cd4c64cfa3af79b5a4de5f86f",
+    "policy": {
+      "id": "baseline-security",
+      "version": "1.0.0"
+    },
+    "artifact": {
+      "purl": "pkg:npm/oss-http401@1.0.0"
+    },
+    "evaluationStatus": "completed",
+    "evidenceStatus": "partial",
+    "policyVerdict": "violated",
+    "violations": [
+      {
+        "id": "provider-run-incomplete",
+        "description": "A selected provider run did not complete successfully",
+        "matches": [
+          {
+            "artifact": {
+              "purl": "pkg:npm/oss-http401@1.0.0"
+            },
+            "evidence": [
+              {
+                "type": "providerRun",
+                "provider": "ossindex",
+                "providerRunId": "submission-e975d86cd4c64cfa3af79b5a4de5f86f-ossindex-1",
+                "status": "errored",
+                "errorCode": "authentication_failed"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "annotations": []
+  }
+}

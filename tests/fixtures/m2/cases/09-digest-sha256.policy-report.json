@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1",
+  "id": "policy-report-submission-e9f0abdfaef81d1c8e74ab00a3b9553b",
+  "submissionId": "submission-e9f0abdfaef81d1c8e74ab00a3b9553b",
+  "aggregateReportId": "aggregate-submission-e9f0abdfaef81d1c8e74ab00a3b9553b",
+  "policy": {
+    "id": "baseline-security",
+    "version": "1.0.0"
+  },
+  "artifact": {
+    "digest": {
+      "algorithm": "sha256",
+      "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "evaluationStatus": "completed",
+  "evidenceStatus": "unavailable",
+  "policyVerdict": "undetermined",
+  "unresolvedRules": [
+    "critical-vulnerability",
+    "known-malware"
+  ],
+  "violations": [],
+  "annotations": []
+}

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1",
+  "id": "policy-report-submission-8f975469fae0ded7c526612d2709125c",
+  "submissionId": "submission-8f975469fae0ded7c526612d2709125c",
+  "aggregateReportId": "aggregate-submission-8f975469fae0ded7c526612d2709125c",
+  "policy": {
+    "id": "baseline-security",
+    "version": "1.0.0"
+  },
+  "artifact": {
+    "purl": "pkg:npm/osv-http500-oss-http500@1.0.0"
+  },
+  "evaluationStatus": "completed",
+  "evidenceStatus": "unavailable",
+  "policyVerdict": "violated",
+  "unresolvedRules": [
+    "critical-vulnerability",
+    "known-malware"
+  ],
+  "violations": [
+    {
+      "id": "provider-run-incomplete",
+      "description": "A selected provider run did not complete successfully",
+      "matches": [
+        {
+          "artifact": {
+            "purl": "pkg:npm/osv-http500-oss-http500@1.0.0"
+          },
+          "evidence": [
+            {
+              "type": "providerRun",
+              "provider": "osv",
+              "providerRunId": "submission-8f975469fae0ded7c526612d2709125c-osv-3",
+              "status": "errored",
+              "errorCode": "upstream_unavailable"
+            }
+          ]
+        },
+        {
+          "artifact": {
+            "purl": "pkg:npm/osv-http500-oss-http500@1.0.0"
+          },
+          "evidence": [
+            {
+              "type": "providerRun",
+              "provider": "ossindex",
+              "providerRunId": "submission-8f975469fae0ded7c526612d2709125c-ossindex-3",
+              "status": "errored",
+              "errorCode": "upstream_unavailable"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "annotations": []
+}

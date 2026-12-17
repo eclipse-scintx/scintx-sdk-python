@@ -1,7 +1,7 @@
 # Third-party dependencies of the Eclipse SCINTX Python SDK
 #
-# Runtime dependencies are listed with their license. Test and build tools
-# are listed separately because they are not distributed with the package.
+# Runtime dependencies are listed with their licenses. Build and test tools
+# appear separately because they are used during development.
 #
 # Runtime
 #
@@ -13,7 +13,7 @@ idna 3.20 | BSD-3-Clause (via httpx)
 h11 0.16.0 | MIT (via httpcore)
 typing_extensions 4.16.0 | PSF-2.0 (via anyio)
 #
-# Test and build only (pyproject.toml, optional "test" extra)
+# Build and test only (pyproject.toml, optional "test" extra)
 #
 pytest 8.4.2 | MIT
 pytest-cov 6.3.0 | MIT
