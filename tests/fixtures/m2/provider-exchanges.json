@@ -1,0 +1,313 @@
+[
+  {
+    "provider": "osv",
+    "method": "POST",
+    "path": "/v1/query",
+    "query": "",
+    "body": {
+      "package": {
+        "purl": "pkg:npm/lodash@4.17.20"
+      }
+    },
+    "status": 200,
+    "response": {
+      "next_page_token": "page-2",
+      "vulns": [
+        {
+          "id": "GHSA-mock-0001",
+          "modified": "2026-01-02T00:00:00Z"
+        },
+        {
+          "id": "GHSA-mock-wdrn",
+          "modified": "2026-01-04T00:00:00Z",
+          "withdrawn": "2026-01-05T00:00:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "provider": "osv",
+    "method": "POST",
+    "path": "/v1/query",
+    "query": "",
+    "body": {
+      "package": {
+        "purl": "pkg:npm/lodash@4.17.20"
+      },
+      "page_token": "page-2"
+    },
+    "status": 200,
+    "response": {
+      "vulns": [
+        {
+          "affected": [
+            {
+              "package": {
+                "ecosystem": "npm",
+                "name": "lodash"
+              },
+              "versions": [
+                "4.17.20"
+              ]
+            }
+          ],
+          "details": "Mock malware.",
+          "id": "MAL-2099-0002",
+          "modified": "2026-01-03T00:00:00Z",
+          "summary": "Malicious code in lodash (mock)"
+        }
+      ]
+    }
+  },
+  {
+    "provider": "osv",
+    "method": "GET",
+    "path": "/v1/vulns/GHSA-mock-0001",
+    "query": "",
+    "body": null,
+    "status": 200,
+    "response": {
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "lodash",
+            "purl": "pkg:npm/lodash"
+          },
+          "ranges": [
+            {
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "4.17.21"
+                }
+              ],
+              "type": "SEMVER"
+            }
+          ]
+        }
+      ],
+      "aliases": [
+        "CVE-2099-0001"
+      ],
+      "database_specific": {
+        "cwe_ids": [
+          "CWE-1321"
+        ],
+        "severity": "MODERATE"
+      },
+      "details": "Mock details.",
+      "id": "GHSA-mock-0001",
+      "modified": "2026-01-02T00:00:00Z",
+      "published": "2026-01-01T00:00:00Z",
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://example.invalid/GHSA-mock-0001"
+        }
+      ],
+      "related": [
+        "CGA-mock-rel"
+      ],
+      "schema_version": "1.6.0",
+      "severity": [
+        {
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+          "type": "CVSS_V3"
+        },
+        {
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+          "type": "CVSS_V4"
+        }
+      ],
+      "summary": "Prototype pollution in lodash (mock)"
+    }
+  },
+  {
+    "provider": "osv",
+    "method": "GET",
+    "path": "/v1/vulns/GHSA-mock-wdrn",
+    "query": "",
+    "body": null,
+    "status": 200,
+    "response": {
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "lodash"
+          }
+        }
+      ],
+      "id": "GHSA-mock-wdrn",
+      "modified": "2026-01-04T00:00:00Z",
+      "summary": "Withdrawn advisory (mock)",
+      "withdrawn": "2026-01-05T00:00:00Z"
+    }
+  },
+  {
+    "provider": "ossindex",
+    "method": "POST",
+    "path": "/api/v3/component-report",
+    "query": "",
+    "body": {
+      "coordinates": [
+        "pkg:npm/lodash@4.17.20"
+      ]
+    },
+    "status": 200,
+    "response": [
+      {
+        "coordinates": "pkg:npm/lodash@4.17.20",
+        "description": "mock",
+        "reference": "https://example.invalid/pkg:npm/lodash@4.17.20",
+        "vulnerabilities": [
+          {
+            "cvssScore": 7.4,
+            "displayName": "CVE-2099-0104",
+            "id": "CVE-2099-0104",
+            "reference": "https://example.invalid/0104",
+            "title": "lodash (mock)"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "provider": "osv",
+    "method": "POST",
+    "path": "/v1/query",
+    "query": "",
+    "body": {
+      "package": {
+        "purl": "pkg:npm/left-pad@1.3.0"
+      }
+    },
+    "status": 200,
+    "response": {}
+  },
+  {
+    "provider": "ossindex",
+    "method": "POST",
+    "path": "/api/v3/component-report",
+    "query": "",
+    "body": {
+      "coordinates": [
+        "pkg:npm/left-pad@1.3.0"
+      ]
+    },
+    "status": 200,
+    "response": [
+      {
+        "coordinates": "pkg:npm/left-pad@1.3.0",
+        "description": "mock",
+        "reference": "https://example.invalid/pkg:npm/left-pad@1.3.0",
+        "vulnerabilities": []
+      }
+    ]
+  },
+  {
+    "provider": "osv",
+    "method": "POST",
+    "path": "/v1/query",
+    "query": "",
+    "body": {
+      "package": {
+        "purl": "pkg:pypi/ruamel-yaml@0.16.0"
+      }
+    },
+    "status": 200,
+    "response": {}
+  },
+  {
+    "provider": "ossindex",
+    "method": "POST",
+    "path": "/api/v3/component-report",
+    "query": "",
+    "body": {
+      "coordinates": [
+        "pkg:pypi/ruamel.yaml@0.16.0"
+      ]
+    },
+    "status": 200,
+    "response": [
+      {
+        "coordinates": "pkg:pypi/ruamel.yaml@0.16.0",
+        "description": "mock",
+        "reference": "https://example.invalid/pkg:pypi/ruamel.yaml@0.16.0",
+        "vulnerabilities": [
+          {
+            "cve": "CVE-2099-0102",
+            "cvssScore": 5.0,
+            "cvssVector": "AV:N/AC:L/Au:N/C:P/I:N/A:N",
+            "displayName": "CVE-2099-0102",
+            "id": "CVE-2099-0102",
+            "reference": "https://example.invalid/0102",
+            "title": "ruamel (mock)"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "provider": "osv",
+    "method": "POST",
+    "path": "/v1/query",
+    "query": "",
+    "body": {
+      "package": {
+        "purl": "pkg:npm/oss-http401@1.0.0"
+      }
+    },
+    "status": 200,
+    "response": {}
+  },
+  {
+    "provider": "ossindex",
+    "method": "POST",
+    "path": "/api/v3/component-report",
+    "query": "",
+    "body": {
+      "coordinates": [
+        "pkg:npm/oss-http401@1.0.0"
+      ]
+    },
+    "status": 401,
+    "response": {
+      "code": 401,
+      "message": "unauthorized"
+    }
+  },
+  {
+    "provider": "osv",
+    "method": "POST",
+    "path": "/v1/query",
+    "query": "",
+    "body": {
+      "package": {
+        "purl": "pkg:npm/osv-http500-oss-http500@1.0.0"
+      }
+    },
+    "status": 500,
+    "response": {
+      "error": "boom"
+    }
+  },
+  {
+    "provider": "ossindex",
+    "method": "POST",
+    "path": "/api/v3/component-report",
+    "query": "",
+    "body": {
+      "coordinates": [
+        "pkg:npm/osv-http500-oss-http500@1.0.0"
+      ]
+    },
+    "status": 500,
+    "response": {
+      "code": 500
+    }
+  }
+]

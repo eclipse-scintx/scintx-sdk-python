@@ -1,0 +1,6 @@
+include LICENSE NOTICE.md README.md DEPENDENCIES requirements.lock
+include openapi-generator.json
+include codegen/*.py codegen/*.mustache codegen/inputs.sha256 codegen/scintx.openapi.yaml
+include scripts/generate.sh
+include scripts/build_dist.py
+recursive-include tests *.py *.json *.sh

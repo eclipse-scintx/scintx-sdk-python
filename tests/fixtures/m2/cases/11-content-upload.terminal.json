@@ -1,0 +1,252 @@
+{
+  "schemaVersion": "1",
+  "id": "submission-ebe0fcded84c39f2dfff5c2edd443dad",
+  "status": "failed",
+  "reason": "unsupported_artifact",
+  "attempts": 1,
+  "acceptedAt": "2026-12-11T07:33:30.122780651Z",
+  "completedAt": "2026-12-11T07:33:30.126253137Z",
+  "artifact": {
+    "contentMeta": {
+      "sha256": "293652699b63a066f4e63897ab4a4713e2a68e4b413adf414601fcabe353a2f2",
+      "sizeBytes": 16,
+      "filename": "hello.txt",
+      "mediaType": "text/plain"
+    }
+  },
+  "policy": {
+    "id": "baseline-security",
+    "version": "1.0.0"
+  },
+  "providerSummary": {
+    "selected": 0,
+    "completed": 0,
+    "partial": 0,
+    "undetermined": 0,
+    "errored": 0
+  },
+  "evidenceStatus": "unavailable",
+  "policyVerdict": "undetermined",
+  "reports": [
+    {
+      "schemaVersion": "1",
+      "id": "report-submission-ebe0fcded84c39f2dfff5c2edd443dad-osv-1",
+      "providerRunId": "submission-ebe0fcded84c39f2dfff5c2edd443dad-osv-1",
+      "provider": "osv",
+      "adapterVersion": "1.0.0",
+      "capabilities": {
+        "threats": {
+          "status": "errored",
+          "checks": {
+            "malware": {
+              "status": "errored",
+              "error": {
+                "code": "unsupported_artifact_input",
+                "message": "adapter does not support content artifacts",
+                "retryable": false
+              },
+              "findings": []
+            }
+          }
+        },
+        "vulnerabilities": {
+          "status": "errored",
+          "checks": {
+            "known-vulnerabilities": {
+              "status": "errored",
+              "error": {
+                "code": "unsupported_artifact_input",
+                "message": "adapter does not support content artifacts",
+                "retryable": false
+              },
+              "findings": []
+            }
+          }
+        }
+      },
+      "providerVerdict": null
+    },
+    {
+      "schemaVersion": "1",
+      "id": "report-submission-ebe0fcded84c39f2dfff5c2edd443dad-ossindex-1",
+      "providerRunId": "submission-ebe0fcded84c39f2dfff5c2edd443dad-ossindex-1",
+      "provider": "ossindex",
+      "adapterVersion": "1.0.0",
+      "capabilities": {
+        "vulnerabilities": {
+          "status": "errored",
+          "checks": {
+            "known-vulnerabilities": {
+              "status": "errored",
+              "error": {
+                "code": "unsupported_artifact_input",
+                "message": "adapter does not support content artifacts",
+                "retryable": false
+              },
+              "findings": []
+            }
+          }
+        }
+      },
+      "providerVerdict": null
+    }
+  ],
+  "aggregateReport": {
+    "schemaVersion": "1",
+    "id": "aggregate-submission-ebe0fcded84c39f2dfff5c2edd443dad",
+    "submission": {
+      "id": "submission-ebe0fcded84c39f2dfff5c2edd443dad",
+      "acceptedAt": "2026-12-11T07:33:30.122780651Z"
+    },
+    "artifact": {
+      "contentMeta": {
+        "sha256": "293652699b63a066f4e63897ab4a4713e2a68e4b413adf414601fcabe353a2f2",
+        "sizeBytes": 16,
+        "filename": "hello.txt",
+        "mediaType": "text/plain"
+      }
+    },
+    "gateway": {
+      "instanceId": "m2-demo",
+      "version": "0.1.0",
+      "configuration": {
+        "revision": "7e488c8a96c2",
+        "snapshotRef": "config-snapshot-7e488c8a96c2"
+      }
+    },
+    "policy": {
+      "id": "baseline-security",
+      "version": "1.0.0",
+      "capabilities": [
+        "threats",
+        "vulnerabilities",
+        "health",
+        "licenses",
+        "integrity"
+      ],
+      "evaluationDeadlineMs": 600000
+    },
+    "providers": [
+      {
+        "slug": "osv",
+        "adapterVersion": "1.0.0",
+        "available": true,
+        "eligible": false,
+        "selected": false,
+        "matched_capabilities": [
+          "threats",
+          "vulnerabilities"
+        ],
+        "reasons": [
+          "unsupported_artifact_input"
+        ]
+      },
+      {
+        "slug": "ossindex",
+        "adapterVersion": "1.0.0",
+        "available": true,
+        "eligible": false,
+        "selected": false,
+        "matched_capabilities": [
+          "vulnerabilities"
+        ],
+        "reasons": [
+          "unsupported_artifact_input"
+        ]
+      }
+    ],
+    "providerRuns": [],
+    "providerReports": [
+      {
+        "schemaVersion": "1",
+        "id": "report-submission-ebe0fcded84c39f2dfff5c2edd443dad-osv-1",
+        "providerRunId": "submission-ebe0fcded84c39f2dfff5c2edd443dad-osv-1",
+        "provider": "osv",
+        "adapterVersion": "1.0.0",
+        "capabilities": {
+          "threats": {
+            "status": "errored",
+            "checks": {
+              "malware": {
+                "status": "errored",
+                "error": {
+                  "code": "unsupported_artifact_input",
+                  "message": "adapter does not support content artifacts",
+                  "retryable": false
+                },
+                "findings": []
+              }
+            }
+          },
+          "vulnerabilities": {
+            "status": "errored",
+            "checks": {
+              "known-vulnerabilities": {
+                "status": "errored",
+                "error": {
+                  "code": "unsupported_artifact_input",
+                  "message": "adapter does not support content artifacts",
+                  "retryable": false
+                },
+                "findings": []
+              }
+            }
+          }
+        },
+        "providerVerdict": null
+      },
+      {
+        "schemaVersion": "1",
+        "id": "report-submission-ebe0fcded84c39f2dfff5c2edd443dad-ossindex-1",
+        "providerRunId": "submission-ebe0fcded84c39f2dfff5c2edd443dad-ossindex-1",
+        "provider": "ossindex",
+        "adapterVersion": "1.0.0",
+        "capabilities": {
+          "vulnerabilities": {
+            "status": "errored",
+            "checks": {
+              "known-vulnerabilities": {
+                "status": "errored",
+                "error": {
+                  "code": "unsupported_artifact_input",
+                  "message": "adapter does not support content artifacts",
+                  "retryable": false
+                },
+                "findings": []
+              }
+            }
+          }
+        },
+        "providerVerdict": null
+      }
+    ]
+  },
+  "policyReport": {
+    "schemaVersion": "1",
+    "id": "policy-report-submission-ebe0fcded84c39f2dfff5c2edd443dad",
+    "submissionId": "submission-ebe0fcded84c39f2dfff5c2edd443dad",
+    "aggregateReportId": "aggregate-submission-ebe0fcded84c39f2dfff5c2edd443dad",
+    "policy": {
+      "id": "baseline-security",
+      "version": "1.0.0"
+    },
+    "artifact": {
+      "contentMeta": {
+        "sha256": "293652699b63a066f4e63897ab4a4713e2a68e4b413adf414601fcabe353a2f2",
+        "sizeBytes": 16,
+        "filename": "hello.txt",
+        "mediaType": "text/plain"
+      }
+    },
+    "evaluationStatus": "completed",
+    "evidenceStatus": "unavailable",
+    "policyVerdict": "undetermined",
+    "unresolvedRules": [
+      "critical-vulnerability",
+      "known-malware"
+    ],
+    "violations": [],
+    "annotations": []
+  },
+  "error": "submission execution failed"
+}

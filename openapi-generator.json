@@ -1,0 +1,40 @@
+{
+  "generatorName": "python",
+  "templateDir": "codegen",
+  "openapiNormalizer": {
+    "REMOVE_ANYOF_ONEOF_AND_KEEP_PROPERTIES_ONLY": "true"
+  },
+  "typeMappings": {
+    "array": "list",
+    "DateTime": "str",
+    "map": "dict",
+    "object": "dict[str, object]",
+    "set": "list"
+  },
+  "modelNameMappings": {
+    "SubmissionCreate_artifact_oneOf": "PurlInput",
+    "SubmissionCreate_artifact_oneOf_1": "DigestInput"
+  },
+  "globalProperties": {
+    "apis": "",
+    "models": "",
+    "apiDocs": "false",
+    "apiTests": "false",
+    "modelDocs": "false",
+    "modelTests": "false",
+    "supportingFiles": "_generated_operations.py,_generated_models.py"
+  },
+  "openapiGeneratorIgnoreList": ["openapi_client/**"],
+  "files": {
+    "operations.mustache": {
+      "templateType": "SupportingFiles",
+      "folder": "src/scintx",
+      "destinationFilename": "_generated_operations.py"
+    },
+    "models.mustache": {
+      "templateType": "SupportingFiles",
+      "folder": "src/scintx",
+      "destinationFilename": "_generated_models.py"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "https://scintx.example/problems/report_not_ready",
+  "title": "report_not_ready",
+  "status": 409,
+  "detail": "policy report is not ready yet"
+}

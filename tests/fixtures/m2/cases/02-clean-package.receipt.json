@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1",
+  "id": "submission-6ae80aa11b95f3170c3e5b8cfea95ab6",
+  "status": "accepted",
+  "acceptedAt": "2026-12-11T07:33:07.244054956Z",
+  "artifact": {
+    "purl": "pkg:npm/left-pad@1.3.0"
+  },
+  "policy": {
+    "id": "baseline-security",
+    "version": "1.0.0"
+  }
+}
