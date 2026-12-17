@@ -7,14 +7,18 @@ from threading import Event
 from typing import Protocol
 from urllib.parse import quote
 
-from . import _wire_models as wire
-from .client import _Transport
+from . import _generated_models as wire
+from ._gateway_http import _Transport
 
-{{#apiInfo.apis}}
-{{#operations.operation}}
+{{#apiInfo}}
+{{#apis}}
+{{#operations}}
+{{#operation}}
 {{#lambda.uppercase}}{{operationId}}{{/lambda.uppercase}}_PATH = "{{{path}}}"
-{{/operations.operation}}
-{{/apiInfo.apis}}
+{{/operation}}
+{{/operations}}
+{{/apis}}
+{{/apiInfo}}
 
 
 class _Reader(Protocol):
@@ -24,8 +28,10 @@ class _Reader(Protocol):
 class GatewayApi:
     def __init__(self, transport: _Transport):
         self._transport = transport
-{{#apiInfo.apis}}
-{{#operations.operation}}
+{{#apiInfo}}
+{{#apis}}
+{{#operations}}
+{{#operation}}
 
     def {{operationId}}(
         self,
@@ -33,6 +39,7 @@ class GatewayApi:
         {{paramName}}: {{{dataType}}},
 {{/pathParams}}
         *,
+        request_end: float{{^hasBodyParam}} | None = None{{/hasBodyParam}},
 {{#bodyParam}}
         body: wire.{{{dataType}}} | None = None,
         files: dict[str, tuple[str, bytes | _Reader, str]] | None = None,
@@ -47,6 +54,7 @@ class GatewayApi:
             body,
             files=files,
 {{/hasBodyParam}}
+            request_end=request_end,
             cancel=cancel,
             deadline=deadline,
 {{#responses}}
@@ -58,5 +66,7 @@ class GatewayApi:
 {{^hasBodyParam}}
         return data
 {{/hasBodyParam}}
-{{/operations.operation}}
-{{/apiInfo.apis}}
+{{/operation}}
+{{/operations}}
+{{/apis}}
+{{/apiInfo}}

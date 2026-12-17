@@ -14,7 +14,7 @@ from typing import NotRequired, TypedDict
 
 class {{classname}}(TypedDict):
 {{#vars}}
-    {{baseName}}: {{^required}}NotRequired[{{/required}}{{#isAnyType}}str{{/isAnyType}}{{^isAnyType}}{{{dataType}}}{{#isNullable}} | None{{/isNullable}}{{/isAnyType}}{{^required}}]{{/required}}
+{{>field}}
 {{/vars}}
 {{/composedSchemas}}
 {{/model}}

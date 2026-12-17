@@ -8,20 +8,6 @@ import sys
 from pathlib import Path
 
 
-def _schema_versions(node):
-    """Read class keys and literal values without importing generated code."""
-    if not isinstance(node, ast.Dict):
-        raise ValueError("SCHEMA_VERSIONS must be a dictionary literal")
-    versions = {}
-    for key, value in zip(node.keys, node.values, strict=True):
-        if not isinstance(key, ast.Name) or key.id in versions:
-            raise ValueError("SCHEMA_VERSIONS requires unique model class keys")
-        if not isinstance(value, ast.Constant) or not isinstance(value.value, str):
-            raise ValueError(f"SCHEMA_VERSIONS[{key.id}] must be a string literal")
-        versions[key.id] = value.value
-    return versions
-
-
 def _fields(model):
     fields = {}
     for item in model.body:
@@ -34,6 +20,20 @@ def _fields(model):
             raise ValueError(f"Duplicate field {model.name}.{name}")
         fields[name] = ast.unparse(item.annotation)
     return fields
+
+
+def _schema_versions(node):
+    """Read class keys and literal values without importing generated code."""
+    if not isinstance(node, ast.Dict):
+        raise ValueError("SCHEMA_VERSIONS must be a dictionary literal")
+    versions = {}
+    for key, value in zip(node.keys, node.values, strict=True):
+        if not isinstance(key, ast.Name) or key.id in versions:
+            raise ValueError("SCHEMA_VERSIONS requires unique model class keys")
+        if not isinstance(value, ast.Constant) or not isinstance(value.value, str):
+            raise ValueError(f"SCHEMA_VERSIONS[{key.id}] must be a string literal")
+        versions[key.id] = value.value
+    return versions
 
 
 def _declarations(source):
@@ -172,7 +172,7 @@ def _check_probe(checker, document, path, name):
     checker.check(schema, model, f"GET {path} {model}")
 
 
-def check_models(document, source):
+def check_document(document, source):
     checker = _SchemaChecker(document, source)
     for name, schema in checker.schemas.items():
         checker.check(schema, name, name)
@@ -181,6 +181,6 @@ def check_models(document, source):
 
 
 if __name__ == "__main__":
-    check_models(
+    check_document(
         json.loads(Path(sys.argv[1]).read_bytes()), Path(sys.argv[2]).read_bytes()
     )

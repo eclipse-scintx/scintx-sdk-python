@@ -10,8 +10,7 @@ check=false
 spec=
 jar=${OPENAPI_GENERATOR_JAR:-}
 usage() {
-    echo 'Usage: bash scripts/generate.sh --spec FILE [--jar FILE] [--check] [--output-dir DIR]' >&2
-    exit 2
+    echo 'Usage: bash scripts/generate.sh --spec FILE [--jar FILE] [--check] [--output-dir DIR]'
 }
 while (($#)); do
     case "$1" in
@@ -19,10 +18,11 @@ while (($#)); do
         --jar) jar=${2:?Missing generator JAR}; shift 2 ;;
         --output-dir) dest=${2:?Missing output directory}; shift 2 ;;
         --check) check=true; shift ;;
-        *) usage ;;
+        --help) usage; exit 0 ;;
+        *) usage >&2; exit 2 ;;
     esac
 done
-[[ -f "$spec" && -f "$jar" ]] || usage
+[[ -f "$spec" && -f "$jar" ]] || { usage >&2; exit 2; }
 
 tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
@@ -43,17 +43,19 @@ fi
 )
 
 files=(
-    src/scintx/_operations.py
-    src/scintx/_wire_models.py
+    src/scintx/_generated_operations.py
+    src/scintx/_generated_models.py
 )
 for file in "${files[@]}"; do
     [[ -s "$tmp/out/$file" ]] || { echo "Generator did not produce $file" >&2; exit 1; }
     sed 's/\r$//' "$tmp/out/$file" > "$tmp/$(basename "$file")"
 done
+
 # Inspect the generated types before replacing either installed file.
 python_cmd=${PYTHON:-python}
 if ! command -v "$python_cmd" >/dev/null; then python_cmd=python3; fi
-"$python_cmd" -IB "$root/codegen/check_models.py" "$tmp/scintx.openapi.yaml" "$tmp/_wire_models.py"
+"$python_cmd" -IB "$root/codegen/check_models.py" "$tmp/scintx.openapi.yaml" "$tmp/_generated_models.py"
+
 for file in "${files[@]}"; do
     generated="$tmp/$(basename "$file")"
     if $check; then
