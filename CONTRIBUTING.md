@@ -16,7 +16,7 @@ diligence and pull request review. Report issues in the
   # SPDX-License-Identifier: EPL-2.0
   ```
 
-- List each runtime dependency and its license in [DEPENDENCIES](DEPENDENCIES)
+- List each dependency and its license in [DEPENDENCIES](DEPENDENCIES)
   in the same change that adds it.
 - Keep each commit focused, with a short imperative
   [Conventional Commit](https://www.conventionalcommits.org/) subject.
@@ -30,7 +30,7 @@ diligence and pull request review. Report issues in the
 ```sh
 python -m pip install -e ".[test]"
 python -m pytest
-python -m build
+python scripts/build_dist.py
 ```
 
 ## Before contributing or distributing

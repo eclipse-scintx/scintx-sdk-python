@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1",
+  "id": "policy-report-submission-e975d86cd4c64cfa3af79b5a4de5f86f",
+  "submissionId": "submission-e975d86cd4c64cfa3af79b5a4de5f86f",
+  "aggregateReportId": "aggregate-submission-e975d86cd4c64cfa3af79b5a4de5f86f",
+  "policy": {
+    "id": "baseline-security",
+    "version": "1.0.0"
+  },
+  "artifact": {
+    "purl": "pkg:npm/oss-http401@1.0.0"
+  },
+  "evaluationStatus": "completed",
+  "evidenceStatus": "partial",
+  "policyVerdict": "violated",
+  "violations": [
+    {
+      "id": "provider-run-incomplete",
+      "description": "A selected provider run did not complete successfully",
+      "matches": [
+        {
+          "artifact": {
+            "purl": "pkg:npm/oss-http401@1.0.0"
+          },
+          "evidence": [
+            {
+              "type": "providerRun",
+              "provider": "ossindex",
+              "providerRunId": "submission-e975d86cd4c64cfa3af79b5a4de5f86f-ossindex-1",
+              "status": "errored",
+              "errorCode": "authentication_failed"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "annotations": []
+}

@@ -1,0 +1,6 @@
+{
+  "type": "https://scintx.example/problems/not_found",
+  "title": "not_found",
+  "status": 404,
+  "detail": "submission not found"
+}

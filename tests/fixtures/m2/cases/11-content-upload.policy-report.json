@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1",
+  "id": "policy-report-submission-ebe0fcded84c39f2dfff5c2edd443dad",
+  "submissionId": "submission-ebe0fcded84c39f2dfff5c2edd443dad",
+  "aggregateReportId": "aggregate-submission-ebe0fcded84c39f2dfff5c2edd443dad",
+  "policy": {
+    "id": "baseline-security",
+    "version": "1.0.0"
+  },
+  "artifact": {
+    "contentMeta": {
+      "sha256": "293652699b63a066f4e63897ab4a4713e2a68e4b413adf414601fcabe353a2f2",
+      "sizeBytes": 16,
+      "filename": "hello.txt",
+      "mediaType": "text/plain"
+    }
+  },
+  "evaluationStatus": "completed",
+  "evidenceStatus": "unavailable",
+  "policyVerdict": "undetermined",
+  "unresolvedRules": [
+    "critical-vulnerability",
+    "known-malware"
+  ],
+  "violations": [],
+  "annotations": []
+}

@@ -1,0 +1,26 @@
+{
+  "artifact": {"purl": "pkg:npm/left-pad@1.3.0"},
+  "terminal": "cases/02-clean-package.terminal.json",
+  "policyReport": "cases/02-clean-package.policy-report.json",
+  "polling-resume": {
+    "receipt": "cases/02-clean-package.receipt.json",
+    "expectedStatus": "completed",
+    "expectedVerdict": "satisfied",
+    "createCount": 1
+  },
+  "assessment-policy-failure": {
+    "status": 500,
+    "callbackCount": 0
+  },
+  "assessment-policy-deadline": {
+    "deadlineMs": 600,
+    "policyDelayMs": 1500
+  },
+  "submission-location-conflict": {
+    "location": "/v1/submissions/submission-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "pending-policy-retry-default": {
+    "status": 409,
+    "retryAfterMs": 1000
+  }
+}

@@ -1,0 +1,239 @@
+{
+  "schemaVersion": "1",
+  "id": "submission-6ae80aa11b95f3170c3e5b8cfea95ab6",
+  "status": "completed",
+  "reason": "all_providers_completed",
+  "attempts": 1,
+  "acceptedAt": "2026-12-11T07:33:07.244054956Z",
+  "completedAt": "2026-12-11T07:33:07.253859156Z",
+  "artifact": {
+    "purl": "pkg:npm/left-pad@1.3.0"
+  },
+  "policy": {
+    "id": "baseline-security",
+    "version": "1.0.0"
+  },
+  "providerSummary": {
+    "selected": 2,
+    "completed": 2,
+    "partial": 0,
+    "undetermined": 0,
+    "errored": 0
+  },
+  "evidenceStatus": "complete",
+  "policyVerdict": "satisfied",
+  "reports": [
+    {
+      "schemaVersion": "1",
+      "id": "report-submission-6ae80aa11b95f3170c3e5b8cfea95ab6-osv-1",
+      "providerRunId": "submission-6ae80aa11b95f3170c3e5b8cfea95ab6-osv-1",
+      "provider": "osv",
+      "adapterVersion": "1.0.0",
+      "capabilities": {
+        "threats": {
+          "status": "completed",
+          "checks": {
+            "malware": {
+              "status": "evaluated",
+              "findings": []
+            }
+          }
+        },
+        "vulnerabilities": {
+          "status": "completed",
+          "checks": {
+            "known-vulnerabilities": {
+              "status": "evaluated",
+              "findings": []
+            }
+          }
+        }
+      },
+      "providerVerdict": null,
+      "responseMetadata": {
+        "endpoint": "http://providers:8081",
+        "pageCount": 1,
+        "queryPurl": "pkg:npm/left-pad@1.3.0"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "report-submission-6ae80aa11b95f3170c3e5b8cfea95ab6-ossindex-1",
+      "providerRunId": "submission-6ae80aa11b95f3170c3e5b8cfea95ab6-ossindex-1",
+      "provider": "ossindex",
+      "adapterVersion": "1.0.0",
+      "capabilities": {
+        "vulnerabilities": {
+          "status": "completed",
+          "checks": {
+            "known-vulnerabilities": {
+              "status": "evaluated",
+              "findings": []
+            }
+          }
+        }
+      },
+      "providerVerdict": null,
+      "responseMetadata": {
+        "componentCount": 1,
+        "endpoint": "http://providers:8082",
+        "queriedCoordinate": "pkg:npm/left-pad@1.3.0"
+      }
+    }
+  ],
+  "aggregateReport": {
+    "schemaVersion": "1",
+    "id": "aggregate-submission-6ae80aa11b95f3170c3e5b8cfea95ab6",
+    "submission": {
+      "id": "submission-6ae80aa11b95f3170c3e5b8cfea95ab6",
+      "acceptedAt": "2026-12-11T07:33:07.244054956Z"
+    },
+    "artifact": {
+      "purl": "pkg:npm/left-pad@1.3.0"
+    },
+    "gateway": {
+      "instanceId": "m2-demo",
+      "version": "0.1.0",
+      "configuration": {
+        "revision": "7e488c8a96c2",
+        "snapshotRef": "config-snapshot-7e488c8a96c2"
+      }
+    },
+    "policy": {
+      "id": "baseline-security",
+      "version": "1.0.0",
+      "capabilities": [
+        "threats",
+        "vulnerabilities",
+        "health",
+        "licenses",
+        "integrity"
+      ],
+      "evaluationDeadlineMs": 600000
+    },
+    "providers": [
+      {
+        "slug": "osv",
+        "adapterVersion": "1.0.0",
+        "available": true,
+        "eligible": true,
+        "selected": true,
+        "matched_capabilities": [
+          "threats",
+          "vulnerabilities"
+        ],
+        "reasons": [],
+        "providerRunId": "submission-6ae80aa11b95f3170c3e5b8cfea95ab6-osv-1"
+      },
+      {
+        "slug": "ossindex",
+        "adapterVersion": "1.0.0",
+        "available": true,
+        "eligible": true,
+        "selected": true,
+        "matched_capabilities": [
+          "vulnerabilities"
+        ],
+        "reasons": [],
+        "providerRunId": "submission-6ae80aa11b95f3170c3e5b8cfea95ab6-ossindex-1"
+      }
+    ],
+    "providerRuns": [
+      {
+        "id": "submission-6ae80aa11b95f3170c3e5b8cfea95ab6-osv-1",
+        "provider": "osv",
+        "status": "completed",
+        "startedAt": "2026-12-11T07:33:07.244054956Z",
+        "completedAt": "2026-12-11T07:33:07.253859156Z",
+        "durationMs": 9,
+        "reportId": "report-submission-6ae80aa11b95f3170c3e5b8cfea95ab6-osv-1"
+      },
+      {
+        "id": "submission-6ae80aa11b95f3170c3e5b8cfea95ab6-ossindex-1",
+        "provider": "ossindex",
+        "status": "completed",
+        "startedAt": "2026-12-11T07:33:07.244054956Z",
+        "completedAt": "2026-12-11T07:33:07.253859156Z",
+        "durationMs": 9,
+        "reportId": "report-submission-6ae80aa11b95f3170c3e5b8cfea95ab6-ossindex-1"
+      }
+    ],
+    "providerReports": [
+      {
+        "schemaVersion": "1",
+        "id": "report-submission-6ae80aa11b95f3170c3e5b8cfea95ab6-osv-1",
+        "providerRunId": "submission-6ae80aa11b95f3170c3e5b8cfea95ab6-osv-1",
+        "provider": "osv",
+        "adapterVersion": "1.0.0",
+        "capabilities": {
+          "threats": {
+            "status": "completed",
+            "checks": {
+              "malware": {
+                "status": "evaluated",
+                "findings": []
+              }
+            }
+          },
+          "vulnerabilities": {
+            "status": "completed",
+            "checks": {
+              "known-vulnerabilities": {
+                "status": "evaluated",
+                "findings": []
+              }
+            }
+          }
+        },
+        "providerVerdict": null,
+        "responseMetadata": {
+          "endpoint": "http://providers:8081",
+          "pageCount": 1,
+          "queryPurl": "pkg:npm/left-pad@1.3.0"
+        }
+      },
+      {
+        "schemaVersion": "1",
+        "id": "report-submission-6ae80aa11b95f3170c3e5b8cfea95ab6-ossindex-1",
+        "providerRunId": "submission-6ae80aa11b95f3170c3e5b8cfea95ab6-ossindex-1",
+        "provider": "ossindex",
+        "adapterVersion": "1.0.0",
+        "capabilities": {
+          "vulnerabilities": {
+            "status": "completed",
+            "checks": {
+              "known-vulnerabilities": {
+                "status": "evaluated",
+                "findings": []
+              }
+            }
+          }
+        },
+        "providerVerdict": null,
+        "responseMetadata": {
+          "componentCount": 1,
+          "endpoint": "http://providers:8082",
+          "queriedCoordinate": "pkg:npm/left-pad@1.3.0"
+        }
+      }
+    ]
+  },
+  "policyReport": {
+    "schemaVersion": "1",
+    "id": "policy-report-submission-6ae80aa11b95f3170c3e5b8cfea95ab6",
+    "submissionId": "submission-6ae80aa11b95f3170c3e5b8cfea95ab6",
+    "aggregateReportId": "aggregate-submission-6ae80aa11b95f3170c3e5b8cfea95ab6",
+    "policy": {
+      "id": "baseline-security",
+      "version": "1.0.0"
+    },
+    "artifact": {
+      "purl": "pkg:npm/left-pad@1.3.0"
+    },
+    "evaluationStatus": "completed",
+    "evidenceStatus": "complete",
+    "policyVerdict": "satisfied",
+    "violations": [],
+    "annotations": []
+  }
+}

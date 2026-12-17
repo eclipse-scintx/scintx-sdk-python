@@ -1,7 +1,7 @@
 # Eclipse SCINTX Python SDK
 
-This checkout builds the Python package and generates bindings from the
-SCINTX gateway contract. The package exposes its version.
+Submit artifacts to the SCINTX gateway, read submission status and provider
+results, and retrieve the gateway's policy report.
 
 SDK version `0.0.1` requires Python 3.11 or later.
 
@@ -12,38 +12,123 @@ python -m venv .venv
 # Activate the virtual environment, then run:
 python -m pip install -e ".[test]"
 python -m pytest
-python -m build
+python scripts/build_dist.py
 ```
+
+The build script writes the source distribution and a wheel built from it to
+`dist/`. For byte-for-byte comparisons, use the same source files, platform
+and Python, build and setuptools versions. The script sets the archive
+timestamp to 1980-01-01 UTC unless you set `SOURCE_DATE_EPOCH` to a different
+Unix timestamp supported by both ZIP and gzip.
 
 The local distribution is `eclipse-scintx-sdk`. Import it as `scintx`.
 The package accepts HTTPX releases from 0.28.1 up to, but excluding, 0.29.
 To reproduce the reference environment, install with
 `python -m pip install -c requirements.lock -e ".[test]"`.
 
-## Verify binding generation
+## Resume a submission
 
-Use Python 3.11+, Bash, JDK 17, and the
+A creation receipt must contain `submission-` followed by 32 lowercase
+hexadecimal digits. Treat an invalid receipt as an uncertain outcome and
+reconcile it before submitting again.
+
+Use `Submission.parse(document)` to validate a saved submission. For stored
+reports, use `AggregateReport.parse(document, saved_id)` or
+`PolicyReport.parse(document, saved_id)`. Each result retains the original
+JSON fields for dictionary access. `snapshot.reports_for("osv")` selects a
+provider's reports. Each `AttributedFinding` in `snapshot.findings()` pairs
+the finding with its `AttributedCheck`, including the provider and run ID.
+
+A create succeeds only with HTTP 202 and a valid submission body. The
+body supplies the ID for all subsequent reads. The optional `handle.location`
+records the response header as metadata. The SDK never follows that header,
+compares it with the body or uses it to recover an ID.
+
+Once a complete receipt is validated, a direct `create()` returns the handle
+even if cancellation or timeout races with the final byte. An assessment
+can still stop with the receipt attached to its error.
+
+If creation raises `AmbiguousSubmissionError`, the gateway may already
+have accepted the artifact and the SDK has no recovery ID. Investigate
+before submitting the same artifact again, since a retry creates a separate job.
+An interrupted upload or response can leave the outcome uncertain.
+
+When the creation receipt already has a terminal status, the original
+handle checks the stored policy report against the receipt's summary and
+any embedded report. A conflict raises a protocol error. A handle rebuilt
+from the ID alone has no receipt to compare.
+
+The SDK uses the gateway's default policy. When fetching an aggregate report
+before completion, expect HTTP 409. An unknown submission returns HTTP 404.
+`fetch_policy_report()` raises `PolicyReportPendingError` on 409. Its
+`retry_after_seconds` accepts an HTTP date or up to six decimal digits
+and defaults to one second when the hint is missing or invalid.
+
+Parsers copy saved JSON, including nested extension fields. Editing the
+original input cannot change a validated submission or report.
+
+A failure reading the upload stream raises `UploadSourceError`.
+Catch it separately from `GatewayError` and inspect `__cause__` for
+the original failure. The SDK never replays the upload.
+
+HTTPX can identify a connect or pool timeout before transmission.
+A confirmed connect timeout uses `RequestTimeoutError` for the request.
+If the transport cannot tell whether a POST was sent, expect
+`AmbiguousSubmissionError` even if the connection appeared to stall.
+When both budgets expire, the earlier deadline applies, including time
+spent preparing an upload. The assessment deadline wins an exact tie.
+
+## Recover from a failed assessment
+
+Handle `AmbiguousSubmissionError` first. The gateway may have
+accepted the job, so never resubmit automatically. Catch `GatewayError`
+for HTTP rejections, connection failures, protocol errors, unsupported states,
+uncertain submissions, polling deadlines and pending policy reports.
+Handle `RequestTimeoutError` and caller cancellation separately.
+
+A local timeout stops the wait. The gateway can still finish the job.
+After acceptance, a failed `run()` or `evaluate()` preserves `submission_id`
+and the last validated snapshot in `submission` on SDK errors.
+Resume with `client.submissions.get(error.submission_id)`. For HTTP errors,
+`HttpStatusError` also carries the status and problem document. A connection
+failure raises `TransportError`, a subclass of `httpx.RequestError`. Its
+`request` records the method and URL without the original headers or body.
+The original exception is available through `__cause__`. An assessment
+compares the fetched policy with any embedded report and raises
+`ProtocolError` on disagreement. A completion callback runs synchronously
+after success. Its own exceptions propagate unchanged.
+If the deadline expires before notification, the callback does not run.
+Check `error.submission` for a validated terminal result before resuming.
+
+## Verify the generated client
+
+The generated client and models are included in the SDK. Only contributors
+regenerating them need Python 3.11+, Bash, JDK 17, and the
 [OpenAPI Generator CLI 7.28.0 JAR](https://repo.maven.apache.org/maven2/org/openapitools/openapi-generator-cli/7.28.0/openapi-generator-cli-7.28.0.jar).
 
 Export `OPENAPI_GENERATOR_JAR` with the path to the downloaded JAR.
 This checkout includes an [offline copy](codegen/scintx.openapi.yaml) of the
 [gateway OpenAPI document](https://github.com/eclipse-scintx/scintx/blob/9b540673d9b9d8d069ba841a85b24f0a90b28551/openapi/scintx.openapi.yaml)
-under EPL-2.0.
-
-Generate into a temporary directory and compare the output with a fresh run.
-The bindings depend on the SDK client runtime. Keep these preview files
-outside the package build.
+under EPL-2.0. The integration baseline predates that document.
 
 ```sh
-out=$(mktemp -d)
-bash scripts/generate.sh --spec codegen/scintx.openapi.yaml --output-dir "$out"
-bash scripts/generate.sh --spec codegen/scintx.openapi.yaml --output-dir "$out" --check
-bash tests/codegen/check-models.sh codegen/scintx.openapi.yaml "$out"
+bash scripts/generate.sh --spec codegen/scintx.openapi.yaml --check
+bash tests/codegen/check-models.sh codegen/scintx.openapi.yaml .
 ```
 
 The last command tests the model checker against the generated output.
 The generator verifies [both checksums](codegen/inputs.sha256) and runs the
 [configured generator](openapi-generator.json) with the SDK's
-[templates](codegen/).
+[templates](codegen/). Omit `--check` to update the generated sources.
+Use `--output-dir DIR` to write or check a separate tree. Edit the templates
+or contract to change generated code.
+
+Generation checks the declared Python models, field types and schema version
+constants against the pinned document before installing either file. The
+codegen tests also regenerate the models with the schema version constants
+switched between typed and untyped forms.
+
+At runtime, readers validate the known fields and keep additional fields
+and unfamiliar enum strings. An unfamiliar submission state stops polling.
 
 [Eclipse contribution guide](CONTRIBUTING.md) | [EPL-2.0 license](LICENSE)

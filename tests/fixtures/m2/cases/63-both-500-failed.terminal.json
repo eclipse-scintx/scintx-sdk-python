@@ -1,0 +1,299 @@
+{
+  "schemaVersion": "1",
+  "id": "submission-8f975469fae0ded7c526612d2709125c",
+  "status": "failed",
+  "reason": "all_providers_failed",
+  "attempts": 3,
+  "acceptedAt": "2026-12-11T07:33:10.878404432Z",
+  "completedAt": "2026-12-11T07:33:27.079969236Z",
+  "artifact": {
+    "purl": "pkg:npm/osv-http500-oss-http500@1.0.0"
+  },
+  "policy": {
+    "id": "baseline-security",
+    "version": "1.0.0"
+  },
+  "providerSummary": {
+    "selected": 2,
+    "completed": 0,
+    "partial": 0,
+    "undetermined": 0,
+    "errored": 2
+  },
+  "evidenceStatus": "unavailable",
+  "policyVerdict": "violated",
+  "reports": [
+    {
+      "schemaVersion": "1",
+      "id": "report-submission-8f975469fae0ded7c526612d2709125c-osv-3",
+      "providerRunId": "submission-8f975469fae0ded7c526612d2709125c-osv-3",
+      "provider": "osv",
+      "adapterVersion": "1.0.0",
+      "capabilities": {
+        "threats": {
+          "status": "errored",
+          "checks": {
+            "malware": {
+              "status": "errored",
+              "error": {
+                "code": "upstream_unavailable",
+                "message": "OSV /v1/query returned HTTP 500",
+                "retryable": true
+              },
+              "findings": []
+            }
+          }
+        },
+        "vulnerabilities": {
+          "status": "errored",
+          "checks": {
+            "known-vulnerabilities": {
+              "status": "errored",
+              "error": {
+                "code": "upstream_unavailable",
+                "message": "OSV /v1/query returned HTTP 500",
+                "retryable": true
+              },
+              "findings": []
+            }
+          }
+        }
+      },
+      "providerVerdict": null
+    },
+    {
+      "schemaVersion": "1",
+      "id": "report-submission-8f975469fae0ded7c526612d2709125c-ossindex-3",
+      "providerRunId": "submission-8f975469fae0ded7c526612d2709125c-ossindex-3",
+      "provider": "ossindex",
+      "adapterVersion": "1.0.0",
+      "capabilities": {
+        "vulnerabilities": {
+          "status": "errored",
+          "checks": {
+            "known-vulnerabilities": {
+              "status": "errored",
+              "error": {
+                "code": "upstream_unavailable",
+                "message": "OSS Index /api/v3/component-report returned HTTP 500",
+                "retryable": true
+              },
+              "findings": []
+            }
+          }
+        }
+      },
+      "providerVerdict": null
+    }
+  ],
+  "aggregateReport": {
+    "schemaVersion": "1",
+    "id": "aggregate-submission-8f975469fae0ded7c526612d2709125c",
+    "submission": {
+      "id": "submission-8f975469fae0ded7c526612d2709125c",
+      "acceptedAt": "2026-12-11T07:33:10.878404432Z"
+    },
+    "artifact": {
+      "purl": "pkg:npm/osv-http500-oss-http500@1.0.0"
+    },
+    "gateway": {
+      "instanceId": "m2-demo",
+      "version": "0.1.0",
+      "configuration": {
+        "revision": "7e488c8a96c2",
+        "snapshotRef": "config-snapshot-7e488c8a96c2"
+      }
+    },
+    "policy": {
+      "id": "baseline-security",
+      "version": "1.0.0",
+      "capabilities": [
+        "threats",
+        "vulnerabilities",
+        "health",
+        "licenses",
+        "integrity"
+      ],
+      "evaluationDeadlineMs": 600000
+    },
+    "providers": [
+      {
+        "slug": "osv",
+        "adapterVersion": "1.0.0",
+        "available": true,
+        "eligible": true,
+        "selected": true,
+        "matched_capabilities": [
+          "threats",
+          "vulnerabilities"
+        ],
+        "reasons": [],
+        "providerRunId": "submission-8f975469fae0ded7c526612d2709125c-osv-3"
+      },
+      {
+        "slug": "ossindex",
+        "adapterVersion": "1.0.0",
+        "available": true,
+        "eligible": true,
+        "selected": true,
+        "matched_capabilities": [
+          "vulnerabilities"
+        ],
+        "reasons": [],
+        "providerRunId": "submission-8f975469fae0ded7c526612d2709125c-ossindex-3"
+      }
+    ],
+    "providerRuns": [
+      {
+        "id": "submission-8f975469fae0ded7c526612d2709125c-osv-3",
+        "provider": "osv",
+        "status": "errored",
+        "startedAt": "2026-12-11T07:33:10.878404432Z",
+        "completedAt": "2026-12-11T07:33:27.079969236Z",
+        "durationMs": 16201,
+        "reportId": null,
+        "error": {
+          "code": "upstream_unavailable",
+          "message": "OSV /v1/query returned HTTP 500",
+          "retryable": true
+        }
+      },
+      {
+        "id": "submission-8f975469fae0ded7c526612d2709125c-ossindex-3",
+        "provider": "ossindex",
+        "status": "errored",
+        "startedAt": "2026-12-11T07:33:10.878404432Z",
+        "completedAt": "2026-12-11T07:33:27.079969236Z",
+        "durationMs": 16201,
+        "reportId": null,
+        "error": {
+          "code": "upstream_unavailable",
+          "message": "OSS Index /api/v3/component-report returned HTTP 500",
+          "retryable": true
+        }
+      }
+    ],
+    "providerReports": [
+      {
+        "schemaVersion": "1",
+        "id": "report-submission-8f975469fae0ded7c526612d2709125c-osv-3",
+        "providerRunId": "submission-8f975469fae0ded7c526612d2709125c-osv-3",
+        "provider": "osv",
+        "adapterVersion": "1.0.0",
+        "capabilities": {
+          "threats": {
+            "status": "errored",
+            "checks": {
+              "malware": {
+                "status": "errored",
+                "error": {
+                  "code": "upstream_unavailable",
+                  "message": "OSV /v1/query returned HTTP 500",
+                  "retryable": true
+                },
+                "findings": []
+              }
+            }
+          },
+          "vulnerabilities": {
+            "status": "errored",
+            "checks": {
+              "known-vulnerabilities": {
+                "status": "errored",
+                "error": {
+                  "code": "upstream_unavailable",
+                  "message": "OSV /v1/query returned HTTP 500",
+                  "retryable": true
+                },
+                "findings": []
+              }
+            }
+          }
+        },
+        "providerVerdict": null
+      },
+      {
+        "schemaVersion": "1",
+        "id": "report-submission-8f975469fae0ded7c526612d2709125c-ossindex-3",
+        "providerRunId": "submission-8f975469fae0ded7c526612d2709125c-ossindex-3",
+        "provider": "ossindex",
+        "adapterVersion": "1.0.0",
+        "capabilities": {
+          "vulnerabilities": {
+            "status": "errored",
+            "checks": {
+              "known-vulnerabilities": {
+                "status": "errored",
+                "error": {
+                  "code": "upstream_unavailable",
+                  "message": "OSS Index /api/v3/component-report returned HTTP 500",
+                  "retryable": true
+                },
+                "findings": []
+              }
+            }
+          }
+        },
+        "providerVerdict": null
+      }
+    ]
+  },
+  "policyReport": {
+    "schemaVersion": "1",
+    "id": "policy-report-submission-8f975469fae0ded7c526612d2709125c",
+    "submissionId": "submission-8f975469fae0ded7c526612d2709125c",
+    "aggregateReportId": "aggregate-submission-8f975469fae0ded7c526612d2709125c",
+    "policy": {
+      "id": "baseline-security",
+      "version": "1.0.0"
+    },
+    "artifact": {
+      "purl": "pkg:npm/osv-http500-oss-http500@1.0.0"
+    },
+    "evaluationStatus": "completed",
+    "evidenceStatus": "unavailable",
+    "policyVerdict": "violated",
+    "unresolvedRules": [
+      "critical-vulnerability",
+      "known-malware"
+    ],
+    "violations": [
+      {
+        "id": "provider-run-incomplete",
+        "description": "A selected provider run did not complete successfully",
+        "matches": [
+          {
+            "artifact": {
+              "purl": "pkg:npm/osv-http500-oss-http500@1.0.0"
+            },
+            "evidence": [
+              {
+                "type": "providerRun",
+                "provider": "osv",
+                "providerRunId": "submission-8f975469fae0ded7c526612d2709125c-osv-3",
+                "status": "errored",
+                "errorCode": "upstream_unavailable"
+              }
+            ]
+          },
+          {
+            "artifact": {
+              "purl": "pkg:npm/osv-http500-oss-http500@1.0.0"
+            },
+            "evidence": [
+              {
+                "type": "providerRun",
+                "provider": "ossindex",
+                "providerRunId": "submission-8f975469fae0ded7c526612d2709125c-ossindex-3",
+                "status": "errored",
+                "errorCode": "upstream_unavailable"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "annotations": []
+  },
+  "error": "submission execution failed"
+}
