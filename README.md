@@ -26,26 +26,59 @@ The package accepts HTTPX releases from 0.28.1 up to, but excluding, 0.29.
 To reproduce the reference environment, install with
 `python -m pip install -c requirements.lock -e ".[test]"`.
 
-## Configure the gateway
+## Evaluate a package
 
 Set `SCINTX_BASE_URL` to your gateway URL. If the gateway requires authentication,
-set `SCINTX_TOKEN` to its bearer token.
+set `SCINTX_TOKEN` to its bearer token. The example submits a package URL, waits
+for a terminal state and fetches the stored policy report.
 
 Bearer tokens require HTTPS by default, including on loopback. For a
-local test with a synthetic token and a trusted HTTP endpoint, read
-`SCINTX_ALLOW_INSECURE_HTTP` in your application. Opt in only when its value
-is `true`. This sends the token in cleartext. Keep the option disabled for
-real credentials. For an unauthenticated gateway, unset `SCINTX_TOKEN`.
-An empty token is invalid.
+local test with a synthetic token and a trusted HTTP endpoint, the
+example opts in only when `SCINTX_ALLOW_INSECURE_HTTP=true`. This sends
+the token in cleartext. Keep the option disabled for real credentials.
+For an unauthenticated gateway, unset `SCINTX_TOKEN`. An empty token is invalid.
 
-Pass the URL and token to `ScintxClient` and set `allow_insecure_http` only
-for the local test.
+Run this example with the installed package using `python examples/assess.py`.
+
+```python
+import os
+
+from scintx import ScintxClient
+
+with ScintxClient(
+    os.environ["SCINTX_BASE_URL"],
+    token=os.getenv("SCINTX_TOKEN"),
+    allow_insecure_http=os.getenv("SCINTX_ALLOW_INSECURE_HTTP") == "true",
+) as client:
+    result = client.assessments.evaluate({"purl": "pkg:npm/lodash@4.17.20"})
+    print(result.submission.id, result.submission.status)
+    for report in result.submission.reports:
+        verdict = report.provider_verdict
+        print(report.provider, verdict if verdict is not None else "(none)")
+    print(result.verdict, result.policy_report.evidence_status)
+```
+
+Read the status and verdict separately. A completed scan can violate policy.
 
 ## Resume a submission
 
 A creation receipt must contain `submission-` followed by 32 lowercase
 hexadecimal digits. Treat an invalid receipt as an uncertain outcome and
 reconcile it before submitting again.
+
+To separate submission from polling, save the ID returned by
+`client.submissions.create({"purl": "pkg:npm/left-pad@1.3.0"}).id`.
+After a restart, use a configured client and the saved ID (`saved_id`) to
+read the existing job. The aggregate report records provider selection, runs
+and normalized results. The policy report explains the verdict.
+
+```python
+job = client.submissions.get(saved_id)
+snapshot = job.wait_for_completion()
+evidence = job.fetch_aggregate_report()
+policy = job.fetch_policy_report()
+print(snapshot.id, len(evidence.provider_reports), policy.policy_verdict)
+```
 
 Use `Submission.parse(document)` to validate a saved submission. For stored
 reports, use `AggregateReport.parse(document, saved_id)` or
