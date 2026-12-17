@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1",
+  "id": "submission-ac36ec3e9133f9257a1f371571dafd75",
+  "status": "accepted",
+  "acceptedAt": "2026-12-11T07:33:05.984622938Z",
+  "artifact": {
+    "purl": "pkg:npm/lodash@4.17.20"
+  },
+  "policy": {
+    "id": "baseline-security",
+    "version": "1.0.0"
+  }
+}

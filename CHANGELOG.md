@@ -31,3 +31,5 @@
 - Validate probe fields, artifact shape and submission lifecycle constraints.
   Preserve the bound ID on resumed waits. Keep bounded error details and
   individual check findings. Reject ambiguous inputs and non-finite numbers.
+- Exercise the packaged client against the pinned gateway with recorded
+  provider responses. Cover successful, partial and failed submissions.

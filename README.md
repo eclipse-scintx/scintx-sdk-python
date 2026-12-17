@@ -250,4 +250,11 @@ switched between typed and untyped forms.
 At runtime, readers validate the known fields and keep additional fields
 and unfamiliar enum strings. An unfamiliar submission state stops polling.
 
+## Reference integration
+
+Run `bash tests/reference/run-integration.sh` to build the pinned gateway with
+Go and exercise the packaged SDK against recorded provider responses. The
+script requires Git, Python with `venv` and the SDK build tools. It installs
+the SDK in a fresh virtual environment for each run.
+
 [Eclipse contribution guide](CONTRIBUTING.md) | [EPL-2.0 license](LICENSE)

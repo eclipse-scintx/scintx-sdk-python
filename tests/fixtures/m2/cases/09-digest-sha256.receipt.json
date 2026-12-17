@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1",
+  "id": "submission-e9f0abdfaef81d1c8e74ab00a3b9553b",
+  "status": "accepted",
+  "acceptedAt": "2026-12-11T07:33:28.946536885Z",
+  "artifact": {
+    "digest": {
+      "algorithm": "sha256",
+      "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "policy": {
+    "id": "baseline-security",
+    "version": "1.0.0"
+  }
+}

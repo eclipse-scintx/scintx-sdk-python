@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1",
+  "id": "submission-ebe0fcded84c39f2dfff5c2edd443dad",
+  "status": "accepted",
+  "acceptedAt": "2026-12-11T07:33:30.122780651Z",
+  "artifact": {
+    "contentMeta": {
+      "sha256": "293652699b63a066f4e63897ab4a4713e2a68e4b413adf414601fcabe353a2f2",
+      "sizeBytes": 16,
+      "filename": "hello.txt",
+      "mediaType": "text/plain"
+    }
+  },
+  "policy": {
+    "id": "baseline-security",
+    "version": "1.0.0"
+  }
+}

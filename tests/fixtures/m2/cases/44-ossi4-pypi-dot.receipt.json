@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1",
+  "id": "submission-eacfbac346024b990eca0ff88f639e1c",
+  "status": "accepted",
+  "acceptedAt": "2026-12-11T07:33:08.420078557Z",
+  "artifact": {
+    "purl": "pkg:pypi/ruamel-yaml@0.16.0",
+    "submittedPurl": "pkg:pypi/ruamel.yaml@0.16.0"
+  },
+  "policy": {
+    "id": "baseline-security",
+    "version": "1.0.0"
+  }
+}

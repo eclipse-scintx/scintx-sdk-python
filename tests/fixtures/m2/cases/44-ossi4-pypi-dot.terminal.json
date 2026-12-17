@@ -1,0 +1,292 @@
+{
+  "schemaVersion": "1",
+  "id": "submission-eacfbac346024b990eca0ff88f639e1c",
+  "status": "completed",
+  "reason": "all_providers_completed",
+  "attempts": 1,
+  "acceptedAt": "2026-12-11T07:33:08.420078557Z",
+  "completedAt": "2026-12-11T07:33:08.428303941Z",
+  "artifact": {
+    "purl": "pkg:pypi/ruamel-yaml@0.16.0",
+    "submittedPurl": "pkg:pypi/ruamel.yaml@0.16.0"
+  },
+  "policy": {
+    "id": "baseline-security",
+    "version": "1.0.0"
+  },
+  "providerSummary": {
+    "selected": 2,
+    "completed": 2,
+    "partial": 0,
+    "undetermined": 0,
+    "errored": 0
+  },
+  "evidenceStatus": "complete",
+  "policyVerdict": "satisfied",
+  "reports": [
+    {
+      "schemaVersion": "1",
+      "id": "report-submission-eacfbac346024b990eca0ff88f639e1c-osv-1",
+      "providerRunId": "submission-eacfbac346024b990eca0ff88f639e1c-osv-1",
+      "provider": "osv",
+      "adapterVersion": "1.0.0",
+      "capabilities": {
+        "threats": {
+          "status": "completed",
+          "checks": {
+            "malware": {
+              "status": "evaluated",
+              "findings": []
+            }
+          }
+        },
+        "vulnerabilities": {
+          "status": "completed",
+          "checks": {
+            "known-vulnerabilities": {
+              "status": "evaluated",
+              "findings": []
+            }
+          }
+        }
+      },
+      "providerVerdict": null,
+      "responseMetadata": {
+        "endpoint": "http://providers:8081",
+        "pageCount": 1,
+        "queryPurl": "pkg:pypi/ruamel-yaml@0.16.0"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "report-submission-eacfbac346024b990eca0ff88f639e1c-ossindex-1",
+      "providerRunId": "submission-eacfbac346024b990eca0ff88f639e1c-ossindex-1",
+      "provider": "ossindex",
+      "adapterVersion": "1.0.0",
+      "capabilities": {
+        "vulnerabilities": {
+          "status": "completed",
+          "checks": {
+            "known-vulnerabilities": {
+              "status": "evaluated",
+              "findings": [
+                {
+                  "id": "CVE-2099-0102",
+                  "type": "vulnerability",
+                  "severity": "medium",
+                  "title": "ruamel (mock)",
+                  "artifact": {
+                    "purl": "pkg:pypi/ruamel-yaml@0.16.0"
+                  },
+                  "identifiers": [
+                    "CVE-2099-0102"
+                  ],
+                  "metadata": {
+                    "componentCoordinates": "pkg:pypi/ruamel.yaml@0.16.0",
+                    "componentDescription": "mock",
+                    "componentReference": "https://example.invalid/pkg:pypi/ruamel.yaml@0.16.0",
+                    "cve": "CVE-2099-0102",
+                    "cvssScore": 5,
+                    "cvssVector": "AV:N/AC:L/Au:N/C:P/I:N/A:N",
+                    "displayName": "CVE-2099-0102",
+                    "references": [
+                      "https://example.invalid/0102"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "providerVerdict": null,
+      "responseMetadata": {
+        "componentCount": 1,
+        "endpoint": "http://providers:8082",
+        "queriedCoordinate": "pkg:pypi/ruamel.yaml@0.16.0"
+      }
+    }
+  ],
+  "aggregateReport": {
+    "schemaVersion": "1",
+    "id": "aggregate-submission-eacfbac346024b990eca0ff88f639e1c",
+    "submission": {
+      "id": "submission-eacfbac346024b990eca0ff88f639e1c",
+      "acceptedAt": "2026-12-11T07:33:08.420078557Z"
+    },
+    "artifact": {
+      "purl": "pkg:pypi/ruamel-yaml@0.16.0",
+      "submittedPurl": "pkg:pypi/ruamel.yaml@0.16.0"
+    },
+    "gateway": {
+      "instanceId": "m2-demo",
+      "version": "0.1.0",
+      "configuration": {
+        "revision": "7e488c8a96c2",
+        "snapshotRef": "config-snapshot-7e488c8a96c2"
+      }
+    },
+    "policy": {
+      "id": "baseline-security",
+      "version": "1.0.0",
+      "capabilities": [
+        "threats",
+        "vulnerabilities",
+        "health",
+        "licenses",
+        "integrity"
+      ],
+      "evaluationDeadlineMs": 600000
+    },
+    "providers": [
+      {
+        "slug": "osv",
+        "adapterVersion": "1.0.0",
+        "available": true,
+        "eligible": true,
+        "selected": true,
+        "matched_capabilities": [
+          "threats",
+          "vulnerabilities"
+        ],
+        "reasons": [],
+        "providerRunId": "submission-eacfbac346024b990eca0ff88f639e1c-osv-1"
+      },
+      {
+        "slug": "ossindex",
+        "adapterVersion": "1.0.0",
+        "available": true,
+        "eligible": true,
+        "selected": true,
+        "matched_capabilities": [
+          "vulnerabilities"
+        ],
+        "reasons": [],
+        "providerRunId": "submission-eacfbac346024b990eca0ff88f639e1c-ossindex-1"
+      }
+    ],
+    "providerRuns": [
+      {
+        "id": "submission-eacfbac346024b990eca0ff88f639e1c-osv-1",
+        "provider": "osv",
+        "status": "completed",
+        "startedAt": "2026-12-11T07:33:08.420078557Z",
+        "completedAt": "2026-12-11T07:33:08.428303941Z",
+        "durationMs": 8,
+        "reportId": "report-submission-eacfbac346024b990eca0ff88f639e1c-osv-1"
+      },
+      {
+        "id": "submission-eacfbac346024b990eca0ff88f639e1c-ossindex-1",
+        "provider": "ossindex",
+        "status": "completed",
+        "startedAt": "2026-12-11T07:33:08.420078557Z",
+        "completedAt": "2026-12-11T07:33:08.428303941Z",
+        "durationMs": 8,
+        "reportId": "report-submission-eacfbac346024b990eca0ff88f639e1c-ossindex-1"
+      }
+    ],
+    "providerReports": [
+      {
+        "schemaVersion": "1",
+        "id": "report-submission-eacfbac346024b990eca0ff88f639e1c-osv-1",
+        "providerRunId": "submission-eacfbac346024b990eca0ff88f639e1c-osv-1",
+        "provider": "osv",
+        "adapterVersion": "1.0.0",
+        "capabilities": {
+          "threats": {
+            "status": "completed",
+            "checks": {
+              "malware": {
+                "status": "evaluated",
+                "findings": []
+              }
+            }
+          },
+          "vulnerabilities": {
+            "status": "completed",
+            "checks": {
+              "known-vulnerabilities": {
+                "status": "evaluated",
+                "findings": []
+              }
+            }
+          }
+        },
+        "providerVerdict": null,
+        "responseMetadata": {
+          "endpoint": "http://providers:8081",
+          "pageCount": 1,
+          "queryPurl": "pkg:pypi/ruamel-yaml@0.16.0"
+        }
+      },
+      {
+        "schemaVersion": "1",
+        "id": "report-submission-eacfbac346024b990eca0ff88f639e1c-ossindex-1",
+        "providerRunId": "submission-eacfbac346024b990eca0ff88f639e1c-ossindex-1",
+        "provider": "ossindex",
+        "adapterVersion": "1.0.0",
+        "capabilities": {
+          "vulnerabilities": {
+            "status": "completed",
+            "checks": {
+              "known-vulnerabilities": {
+                "status": "evaluated",
+                "findings": [
+                  {
+                    "id": "CVE-2099-0102",
+                    "type": "vulnerability",
+                    "severity": "medium",
+                    "title": "ruamel (mock)",
+                    "artifact": {
+                      "purl": "pkg:pypi/ruamel-yaml@0.16.0"
+                    },
+                    "identifiers": [
+                      "CVE-2099-0102"
+                    ],
+                    "metadata": {
+                      "componentCoordinates": "pkg:pypi/ruamel.yaml@0.16.0",
+                      "componentDescription": "mock",
+                      "componentReference": "https://example.invalid/pkg:pypi/ruamel.yaml@0.16.0",
+                      "cve": "CVE-2099-0102",
+                      "cvssScore": 5,
+                      "cvssVector": "AV:N/AC:L/Au:N/C:P/I:N/A:N",
+                      "displayName": "CVE-2099-0102",
+                      "references": [
+                        "https://example.invalid/0102"
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "providerVerdict": null,
+        "responseMetadata": {
+          "componentCount": 1,
+          "endpoint": "http://providers:8082",
+          "queriedCoordinate": "pkg:pypi/ruamel.yaml@0.16.0"
+        }
+      }
+    ]
+  },
+  "policyReport": {
+    "schemaVersion": "1",
+    "id": "policy-report-submission-eacfbac346024b990eca0ff88f639e1c",
+    "submissionId": "submission-eacfbac346024b990eca0ff88f639e1c",
+    "aggregateReportId": "aggregate-submission-eacfbac346024b990eca0ff88f639e1c",
+    "policy": {
+      "id": "baseline-security",
+      "version": "1.0.0"
+    },
+    "artifact": {
+      "purl": "pkg:pypi/ruamel-yaml@0.16.0",
+      "submittedPurl": "pkg:pypi/ruamel.yaml@0.16.0"
+    },
+    "evaluationStatus": "completed",
+    "evidenceStatus": "complete",
+    "policyVerdict": "satisfied",
+    "violations": [],
+    "annotations": []
+  }
+}
