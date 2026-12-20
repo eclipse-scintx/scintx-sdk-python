@@ -226,13 +226,13 @@ regenerating them need Python 3.11+, Bash, JDK 17, and the
 [OpenAPI Generator CLI 7.28.0 JAR](https://repo.maven.apache.org/maven2/org/openapitools/openapi-generator-cli/7.28.0/openapi-generator-cli-7.28.0.jar).
 
 Export `OPENAPI_GENERATOR_JAR` with the path to the downloaded JAR.
-This checkout includes an [offline copy](codegen/scintx.openapi.yaml) of the
-[gateway OpenAPI document](https://github.com/eclipse-scintx/scintx/blob/9b540673d9b9d8d069ba841a85b24f0a90b28551/openapi/scintx.openapi.yaml)
+This checkout includes an [offline copy](codegen/scintx.openapi.json) of the
+[gateway OpenAPI document](https://github.com/eclipse-scintx/scintx/blob/d0db614dd5c40ddfadb150d195b8b35d024b30c2/openapi/scintx.openapi.json)
 under EPL-2.0. The integration baseline predates that document.
 
 ```sh
-bash scripts/generate.sh --spec codegen/scintx.openapi.yaml --check
-bash tests/codegen/check-models.sh codegen/scintx.openapi.yaml .
+bash scripts/generate.sh --spec codegen/scintx.openapi.json --check
+bash tests/codegen/check-models.sh codegen/scintx.openapi.json .
 ```
 
 The last command tests the model checker against the generated output.

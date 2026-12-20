@@ -14,7 +14,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 check_document = run_path(str(ROOT / "codegen/check_models.py"))["check_document"]
-SPEC = Path(os.getenv("SCINTX_SPEC", ROOT / "codegen/scintx.openapi.yaml"))
+SPEC = Path(os.getenv("SCINTX_SPEC", ROOT / "codegen/scintx.openapi.json"))
 GENERATED = Path(os.getenv("SCINTX_MODELS", ROOT / "src/scintx/_generated_models.py"))
 
 MODELS = """
@@ -196,7 +196,7 @@ if os.getenv("OPENAPI_GENERATOR_JAR"):
         checksums = (ROOT / "codegen/inputs.sha256").read_text().splitlines()
         pins = {name: digest for digest, name in (line.split() for line in checksums)}
         data = SPEC.read_bytes().replace(b"\r\n", b"\n")
-        assert hashlib.sha256(data).hexdigest() == pins["scintx.openapi.yaml"]
+        assert hashlib.sha256(data).hexdigest() == pins["scintx.openapi.json"]
         generator = Path(os.environ["OPENAPI_GENERATOR_JAR"]).resolve()
         with generator.open("rb") as stream:
             digest = hashlib.file_digest(stream, "sha256").hexdigest()
@@ -211,7 +211,7 @@ if os.getenv("OPENAPI_GENERATOR_JAR"):
                 else:
                     version["type"] = "string"
 
-        swapped = tmp_path / "scintx.openapi.yaml"
+        swapped = tmp_path / "scintx.openapi.json"
         swapped.write_text(json.dumps(document), encoding="utf-8")
         subprocess.run(
             [
