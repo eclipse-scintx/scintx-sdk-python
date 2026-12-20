@@ -28,7 +28,7 @@ tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
 # Verify both inputs before executing any generator code. Git may check out CRLF.
 cp "$jar" "$tmp/openapi-generator-cli-7.28.0.jar"
-sed 's/\r$//' "$spec" > "$tmp/scintx.openapi.yaml"
+sed 's/\r$//' "$spec" > "$tmp/scintx.openapi.json"
 if command -v sha256sum >/dev/null; then
     (cd "$tmp" && sha256sum -c "$root/codegen/inputs.sha256")
 else
@@ -39,7 +39,7 @@ fi
     cd "$root"
     java -Dfile.encoding=UTF-8 -Duser.language=en -Duser.country=US \
         -jar "$tmp/openapi-generator-cli-7.28.0.jar" generate \
-        -c openapi-generator.json -i "$tmp/scintx.openapi.yaml" -o "$tmp/out"
+        -c openapi-generator.json -i "$tmp/scintx.openapi.json" -o "$tmp/out"
 )
 
 files=(
@@ -54,7 +54,7 @@ done
 # Inspect the generated types before replacing either installed file.
 python_cmd=${PYTHON:-python}
 if ! command -v "$python_cmd" >/dev/null; then python_cmd=python3; fi
-"$python_cmd" -IB "$root/codegen/check_models.py" "$tmp/scintx.openapi.yaml" "$tmp/_generated_models.py"
+"$python_cmd" -IB "$root/codegen/check_models.py" "$tmp/scintx.openapi.json" "$tmp/_generated_models.py"
 
 for file in "${files[@]}"; do
     generated="$tmp/$(basename "$file")"
