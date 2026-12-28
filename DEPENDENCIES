@@ -15,7 +15,7 @@ typing_extensions 4.16.0 | PSF-2.0 (via anyio)
 #
 # Build and test only (pyproject.toml, optional "test" extra)
 #
-pytest 8.4.2 | MIT
+pytest 9.2.0 | MIT
 pytest-cov 6.3.0 | MIT
 build 1.3.0 | MIT
 #
