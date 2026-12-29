@@ -506,6 +506,35 @@ def test_retry_contract():
     ]
 
 
+@pytest.mark.parametrize(
+    ("max_retries", "expected_waits"),
+    [(0, []), (2, [0.1, 0.2]), (5, [0.1, 0.2, 0.4, 0.8, 1.6])],
+)
+@pytest.mark.parametrize("failure", ["connect", 429, 502, 503, 504])
+def test_read_retries_stop_at_the_limit(
+    recorded_waits, failure, max_retries, expected_waits
+):
+    methods = []
+
+    def fail(request):
+        methods.append(request.method)
+        if failure == "connect":
+            raise httpx.ConnectError("offline")
+        return httpx.Response(failure)
+
+    with httpx.Client(transport=httpx.MockTransport(fail)) as http:
+        client = ScintxClient(
+            "https://gateway", http_client=http, max_retries=max_retries
+        )
+        expected = TransportError if failure == "connect" else HttpStatusError
+        with pytest.raises(expected) as caught:
+            client.submissions.get(SID).fetch()
+    if failure != "connect":
+        assert caught.value.status == failure
+    assert methods == ["GET"] * (max_retries + 1)
+    assert recorded_waits == pytest.approx(expected_waits)
+
+
 def test_create_dispatch_outcomes(monkeypatch):
     now = 100.0
     monkeypatch.setattr("scintx._gateway_http.time.monotonic", lambda: now)

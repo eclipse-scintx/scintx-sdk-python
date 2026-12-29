@@ -22,6 +22,7 @@ from scintx import (
     AttributedFinding,
     CapabilityReport,
     CheckReport,
+    Finding,
     HttpStatusError,
     ProtocolError,
     ProviderReport,
@@ -31,6 +32,8 @@ from scintx import (
     SubmissionStatus,
     severity_at_least,
 )
+
+RANKED = ("info", "low", "medium", "high", "critical")
 
 
 def test_aggregate_report(behavior_client):
@@ -200,6 +203,8 @@ def test_optional_provider_verdict():
 def test_fetch_returns_attributed_objects_to_the_same_callback_and_preserves_wire_json():
     wire = fixture("cases/01-readme-lodash.terminal.json")
     wire["extension"] = {"future": True}
+    # The capture has no interruptions, and None would match a missing accessor.
+    wire.update(attempts=3, interruptions=2)
     with httpx.Client(
         transport=httpx.MockTransport(lambda _: httpx.Response(200, json=wire))
     ) as http:
@@ -209,8 +214,8 @@ def test_fetch_returns_attributed_objects_to_the_same_callback_and_preserves_wir
     assert completed[0] is result and isinstance(result, Submission)
     assert result.is_terminal and result.has_complete_coverage()
     assert result.schema_version == wire["schemaVersion"]
-    assert result.attempts == wire.get("attempts")
-    assert result.interruptions == wire.get("interruptions")
+    assert result.attempts == 3
+    assert result.interruptions == 2
     assert result.error is None
     assert isinstance(result.artifact, Artifact)
     assert result.artifact.purl == wire["artifact"]["purl"]
@@ -309,6 +314,15 @@ def test_future_severity_and_duplicate_provider_runs_survive_inspection():
         assert not severity_at_least(known.severity, threshold)
     with pytest.raises(ProtocolError):
         Submission.parse({**wire, "reports": [{**report, "schemaVersion": "2"}]})
+
+
+@pytest.mark.parametrize("severity", [*RANKED, "unknown", "future"])
+@pytest.mark.parametrize("threshold", [*RANKED, "unknown", "future"])
+def test_severity_order(severity, threshold):
+    ranked = severity in RANKED and threshold in RANKED
+    expected = ranked and RANKED.index(severity) >= RANKED.index(threshold)
+    assert severity_at_least(severity, threshold) is expected
+    assert Finding(severity=severity).severity_at_least(threshold) is expected
 
 
 def test_typed_status_and_severity_keep_unfamiliar_values():

@@ -11,6 +11,23 @@ from scintx import ScintxClient
 
 
 @pytest.fixture
+def recorded_waits(monkeypatch):
+    """Replace the clock and return the list of waits, in seconds."""
+    now = 100.0
+    waits = []
+
+    def sleep(seconds):
+        nonlocal now
+        waits.append(seconds)
+        # Wake just late, as a real sleep does, so rounding cannot add a wait.
+        now += seconds + 1e-9
+
+    monkeypatch.setattr("scintx._gateway_http.time.monotonic", lambda: now)
+    monkeypatch.setattr("scintx._gateway_http.time.sleep", sleep)
+    return waits
+
+
+@pytest.fixture
 def behavior_client():
     with ExitStack() as stack:
 
