@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: EPL-2.0
 import json
 from contextlib import contextmanager
+from functools import partial
 from inspect import signature
 from threading import Event
 from urllib.parse import quote
@@ -500,6 +501,56 @@ def test_wait_deadline_returns_latest_running_snapshot_without_dispatch(monkeypa
     assert len(sleeps) == 2
 
 
+def test_poll_interval_grows_to_the_cap_within_one_deadline(recorded_waits):
+    intervals = [0.15, 0.21, 0.294, 0.4116, 0.57624, 0.806736]
+    intervals += [1.1294304, 1.58120256, 2, 2]
+    timeouts = []
+
+    def running(request):
+        timeouts.append(request.extensions["timeout"]["read"])
+        finished = len(timeouts) == len(intervals) + 1
+        return httpx.Response(
+            200, json=snapshot("completed" if finished else "running")
+        )
+
+    with httpx.Client(transport=httpx.MockTransport(running)) as http:
+        # The request timeout is longer, so each read shows the deadline it got.
+        client = ScintxClient("http://gateway", http_client=http, timeout=60)
+        job = client.submissions.get("submission-demo")
+        assert job.wait_for_completion(deadline_seconds=12).status == "completed"
+        assert recorded_waits == pytest.approx(intervals)
+        assert timeouts == pytest.approx(
+            [12 - sum(intervals[:reads]) for reads in range(len(intervals) + 1)]
+        )
+
+        timeouts.clear()
+        recorded_waits.clear()
+        job.wait_for_completion(deadline_seconds=60, poll_seconds=5)
+        assert recorded_waits == pytest.approx([2] * len(intervals))
+
+
+def test_cancellation_reaches_later_reads():
+    cancel = Event()
+    calls = []
+
+    def respond(request):
+        calls.append(request.method)
+        if len(calls) == 1:
+            return httpx.Response(200, json=snapshot("running"))
+        cancel.set()
+        return httpx.Response(503)
+
+    with httpx.Client(transport=httpx.MockTransport(respond)) as http:
+        client = ScintxClient("http://gateway", http_client=http)
+        # Skip the interval and retry waits. Only the reads matter here.
+        client._wait = lambda *args, **kwargs: None
+        with pytest.raises(CancelledError) as caught:
+            client.submissions.get("submission-demo").wait_for_completion(cancel=cancel)
+    assert caught.value.submission == snapshot("running")
+    # A read that missed the cancellation would retry the 503.
+    assert calls == ["GET", "GET"]
+
+
 def test_cancelled_create_exposes_delivered_receipt_without_callback():
     cancel = Event()
     receipt = snapshot("accepted", RECEIPT_ID)
@@ -528,6 +579,21 @@ def test_bound_id_survives_cancellation_before_first_read():
             client.submissions.get("submission-demo").wait_for_completion(cancel=cancel)
     assert caught.value.submission_id == "submission-demo"
     assert caught.value.submission is None and not calls
+
+
+def test_non_callable_handlers_fail_before_any_request():
+    with gateway() as (client, calls):
+        job = client.submissions.get("submission-demo")
+        for handler in (False, "notify", {}):
+            for operation in (
+                job.fetch,
+                job.wait_for_completion,
+                partial(client.assessments.run, ART),
+                partial(client.assessments.evaluate, ART),
+            ):
+                with pytest.raises(TypeError, match="synchronous callable"):
+                    operation(on_complete=handler)
+        assert not calls
 
 
 def test_async_handlers_are_rejected():

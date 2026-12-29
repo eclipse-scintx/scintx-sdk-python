@@ -20,7 +20,13 @@ number. For npm, refresh the lockfile after changing the package version.
 | --- | --- | --- | --- |
 | 0.0.1 | [milestone-2 at db4a774](https://github.com/eclipse-scintx/scintx/tree/db4a774f411a93c08358ee10bc02ffe5f9503738) | `/v1` submissions and reports, `schemaVersion: "1"` | OpenAPI document 0.0.1, OpenAPI 3.1.0 format |
 
-This baseline supports submission, polling and stored aggregate and policy
+CI tests two gateway revisions. The `native-reference` job runs the recorded
+cases against `db4a774`. The `official-compose` job runs the packaged example
+against the gateway's Compose environment at [`e3398d1`](https://github.com/eclipse-scintx/scintx/tree/e3398d1c2e1c63c383c04cc4ae1d3cf8ebcf0a3c).
+The OpenAPI document at `e3398d1` is identical to the generation input.
+`db4a774` predates that document.
+
+The `db4a774` baseline supports submission, polling and stored aggregate and policy
 reports. The SDKs use the gateway's default policy. Check the README for
 runtime requirements, adapter limitations and examples. The tested revision
 identifies a known working gateway. Clients do not require its exact Git hash.

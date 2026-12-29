@@ -6,6 +6,9 @@ results, and retrieve the gateway's policy report.
 SDK version `0.0.1` requires Python 3.11 or later.
 The standalone reference tests use the gateway's [`milestone-2` branch at `db4a774`](https://github.com/eclipse-scintx/scintx/tree/db4a774f411a93c08358ee10bc02ffe5f9503738),
 which stores a policy verdict and its evidence for each terminal submission.
+The `native-reference` CI job runs them. The `official-compose` job runs the
+packaged example against the gateway's Compose environment at [`e3398d1`](https://github.com/eclipse-scintx/scintx/tree/e3398d1c2e1c63c383c04cc4ae1d3cf8ebcf0a3c),
+whose OpenAPI document is the one this SDK is generated from.
 Each registry maps the verdict, evidence status and rule IDs to its own
 publication procedure.
 
@@ -59,9 +62,26 @@ with ScintxClient(
     result = client.assessments.evaluate({"purl": "pkg:npm/lodash@4.17.20"})
     print(result.submission.id, result.submission.status)
     for report in result.submission.reports:
-        verdict = report.provider_verdict
-        print(report.provider, verdict if verdict is not None else "(none)")
+        for capability, coverage in sorted(report.capabilities.items()):
+            for name, check in sorted(coverage.checks.items()):
+                count = len(check.findings)
+                print(f"{report.provider} {capability}/{name} {check.status} {count}")
+                for finding in check.findings:
+                    print(f"  {finding.id} {finding.severity}")
     print(result.verdict, result.policy_report.evidence_status)
+```
+
+For each check, the example prints its status and number of findings,
+followed by the ID and severity of each finding. With the gateway's
+recorded provider responses, the output ends with:
+
+```text
+osv threats/malware evaluated 0
+osv vulnerabilities/known-vulnerabilities evaluated 1
+  GHSA-35jh-r3h4-6jhm high
+ossindex vulnerabilities/known-vulnerabilities evaluated 1
+  CVE-2021-23337 high
+satisfied complete
 ```
 
 Read the status and verdict separately. A completed scan can violate policy.

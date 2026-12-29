@@ -1,15 +1,24 @@
 # Copyright (c) 2026 Contributors to the Eclipse Foundation
 # SPDX-License-Identifier: EPL-2.0
 import io
+import json
 import socket
 from email import policy
 from email.parser import BytesParser
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
-from threading import Event
+from threading import Event, Thread
 
 import httpx
 import pytest
-from client_test_support import BEHAVIOR, CREATE, fixture, record, response_gateway
+from client_test_support import (
+    BEHAVIOR,
+    CREATE,
+    SID,
+    fixture,
+    record,
+    response_gateway,
+)
 
 from scintx import (
     AmbiguousSubmissionError,
@@ -126,6 +135,64 @@ def test_httpx_preserves_the_original_upload_source_failure():
             client.submissions.create({"content": source})
     assert source.reads == 2
     assert caught.value.__cause__ is cause
+
+
+def test_default_client_uploads_a_file(monkeypatch, tmp_path):
+    # Every byte value, over more than one 64 KiB read.
+    data = bytes(range(256)) * 300
+    source = tmp_path / "local-name.bin"
+    source.write_bytes(data)
+    received = []
+
+    class Gateway(BaseHTTPRequestHandler):
+        def do_POST(self):
+            if self.headers.get("Transfer-Encoding") == "chunked":
+                body = b""
+                while size := int(self.rfile.readline(), 16):
+                    body += self.rfile.read(size)
+                    self.rfile.readline()
+                self.rfile.readline()
+            else:
+                body = self.rfile.read(int(self.headers["Content-Length"]))
+            received.append((self.path, self.headers["Content-Type"], body))
+            receipt = json.dumps(record()).encode()
+            self.send_response(202)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(receipt)))
+            self.end_headers()
+            self.wfile.write(receipt)
+
+        def log_message(self, *_):
+            pass
+
+    # The default client honors proxy settings. Keep loopback traffic direct.
+    monkeypatch.setenv("no_proxy", "*")
+    with HTTPServer(("127.0.0.1", 0), Gateway) as server:
+        thread = Thread(target=server.serve_forever)
+        thread.start()
+        try:
+            with ScintxClient(f"http://127.0.0.1:{server.server_port}") as client:
+                job = client.submissions.create(
+                    {
+                        "content": source,
+                        "filename": "package-1.0.whl",
+                        "media_type": "application/zip",
+                    }
+                )
+        finally:
+            server.shutdown()
+            thread.join()
+    assert job.id == SID
+    ((path, content_type, body),) = received
+    assert path == "/v1/submissions"
+    message = BytesParser(policy=policy.default).parsebytes(
+        b"Content-Type: " + content_type.encode() + b"\r\n\r\n" + body
+    )
+    (part,) = message.iter_parts()
+    assert part.get_param("name", header="content-disposition") == "content"
+    assert part.get_filename() == "package-1.0.whl"
+    assert part.get_content_type() == "application/zip"
+    assert part.get_payload(decode=True) == data
 
 
 def test_response_read_error_cannot_prove_an_unsent_upload():

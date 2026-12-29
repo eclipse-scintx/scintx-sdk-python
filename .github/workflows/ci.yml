@@ -149,10 +149,12 @@ jobs:
           docker compose -f reference/compose.yaml up --build --wait --wait-timeout 120
           "$RUNNER_TEMP/consumer/bin/python" -I examples/assess.py | tee result.txt
           grep -Eix 'submission-[^ ]+ completed' result.txt
-          grep -Fx 'osv (none)' result.txt
-          grep -Fx 'ossindex (none)' result.txt
+          grep -Fx 'osv vulnerabilities/known-vulnerabilities evaluated 1' result.txt
+          grep -Fx '  GHSA-35jh-r3h4-6jhm high' result.txt
+          grep -Fx 'ossindex vulnerabilities/known-vulnerabilities evaluated 1' result.txt
+          grep -Fx '  CVE-2021-23337 high' result.txt
           grep -Fix 'satisfied complete' result.txt
-          test "$(wc -l < result.txt)" -eq 4
+          test "$(wc -l < result.txt)" -eq 7
 
   dependency-advisories:
     runs-on: ubuntu-24.04

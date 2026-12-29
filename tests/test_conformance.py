@@ -1,5 +1,7 @@
 # Copyright (c) 2026 Contributors to the Eclipse Foundation
 # SPDX-License-Identifier: EPL-2.0
+from collections import Counter
+
 import httpx
 import pytest
 from client_test_support import client_for, fixture
@@ -18,6 +20,16 @@ from scintx import (
 
 MANIFEST = fixture("manifest.json")
 TERMINAL_CASES = [c for c in MANIFEST["cases"] if c.get("terminal")]
+# Violations, annotations, cited findings and cited provider runs in each case.
+EXPECTED_RULES = {
+    "01-readme-lodash": (["known-malware"], ["needs-review"], 2, 0),
+    "02-clean-package": ([], [], 0, 0),
+    "09-digest-sha256": ([], [], 0, 0),
+    "11-content-upload": ([], [], 0, 0),
+    "44-ossi4-pypi-dot": ([], [], 0, 0),
+    "50-oss-401-partial": (["provider-run-incomplete"], [], 0, 1),
+    "63-both-500-failed": (["provider-run-incomplete"], [], 0, 2),
+}
 
 
 @pytest.mark.parametrize("case", MANIFEST["cases"], ids=lambda c: c["name"])
@@ -40,14 +52,28 @@ def test_policy_report_matches_manifest_and_cites_snapshot_evidence(case):
     assert report == terminal.policy_report and report.policy == terminal["policy"]
     observed = {(f.check.provider, f.finding.id) for f in terminal.findings()}
     runs = {r["providerRunId"] for r in terminal["reports"]}
+    violations, annotations, findings, provider_runs = EXPECTED_RULES[case["name"]]
+    assert [rule.id for rule in report.violations] == violations
+    assert [rule.id for rule in report.annotations] == annotations
+    for rule_id in ("known-malware", "needs-review", "provider-run-incomplete"):
+        assert report.has_violation(rule_id) == (rule_id in violations)
+        assert report.has_annotation(rule_id) == (rule_id in annotations)
+    cited = Counter()
     for rule in (*report.violations, *report.annotations):
-        assert report.has_violation(rule.id) or report.has_annotation(rule.id)
         for match in rule.matches:
             for ref in match.evidence:
+                cited[ref.type] += 1
                 if ref.type is RuleEvidenceType.FINDING:
                     assert (ref.provider, ref.finding_id) in observed
                 elif ref.type is RuleEvidenceType.PROVIDER_RUN:
                     assert ref.provider_run_id in runs and ref.status
+    # An unrecognized evidence type would skip the checks above.
+    assert cited == Counter(
+        {
+            RuleEvidenceType.FINDING: findings,
+            RuleEvidenceType.PROVIDER_RUN: provider_runs,
+        }
+    )
 
 
 def test_input_details_represent_the_artifact_returned_by_the_gateway():
